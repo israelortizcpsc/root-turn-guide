@@ -109,7 +109,7 @@
   .vpbtns button:active { background: var(--surface-2); }
 
   /* ---------- Turn body ---------- */
-  main { padding: 22px 0 130px; }
+  main.wrap { padding: 22px 20px 190px; }
   .now { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
   .now .badge { width: 48px; height: 48px; border-radius: 14px; background: var(--fc); flex: 0 0 auto;
                 display: flex; align-items: center; justify-content: center; }
@@ -552,7 +552,7 @@ function initSetup(){
   if (saved) {
     const rb = document.getElementById("resumeBtn");
     rb.classList.remove("hidden");
-    rb.onclick = ()=>{ state = saved; showGame(); render(); };
+    rb.onclick = ()=>{ state = saved; showGame(); render(); save(); };
   }
 }
 
