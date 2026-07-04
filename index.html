@@ -3,16 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#f4efe6">
+<meta name="theme-color" content="#f2ebdd">
 <title>Root — Turn Guide</title>
 <style>
   :root {
-    --bg: #f4efe6;
-    --surface: #fbf7ef;
-    --surface-2: #ece4d6;
-    --ink: #2c2823;
-    --muted: #8c8375;
-    --line: #e5ddce;
+    --bg: #f2ebdd;
+    --surface: #fcf8f0;
+    --surface-2: #eae1d0;
+    --ink: #2b2721;
+    --muted: #8a8173;
+    --muted-2: #a2917a;
+    --line: #e4dbca;
     --warn: #a9781c;
     --danger: #b23b2e;
     --ok: #3f7d4e;
@@ -41,78 +42,91 @@
   button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
   .hidden { display: none !important; }
   .caps { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
-  .mono { font-family: var(--serif); font-weight: 600; color: #fff; display: flex; align-items: center; justify-content: center; }
 
   /* ---------- Setup ---------- */
-  .setup { padding: 42px 0 60px; }
-  .brand { text-align: center; margin-bottom: 36px; }
-  .brand svg { width: 30px; height: 30px; color: var(--f-woodland); }
-  .brand h1 { font-family: var(--serif); font-size: 30px; font-weight: 600; margin-top: 10px; letter-spacing: -0.01em; }
-  .brand p { color: var(--muted); font-size: 14px; margin: 12px 0 0; line-height: 1.5; }
+  .setup { padding: 48px 0 60px; }
+  .brand { text-align: center; margin-bottom: 40px; }
+  .brand h1 { font-family: var(--serif); font-size: 42px; font-weight: 600; letter-spacing: -0.015em; line-height: 1; }
+  .brand .brand-sub { margin-top: 8px; letter-spacing: 0.24em; }
+  .brand p { color: var(--muted); font-size: 14px; margin: 18px 0 0; line-height: 1.5; }
 
-  .section { margin-bottom: 32px; }
-  .section > .caps { display: block; margin-bottom: 14px; }
+  .section { margin-bottom: 30px; }
+  .section > .caps { display: block; margin-bottom: 12px; }
+  .hint { font-family: var(--serif); font-style: italic; font-size: 14px; color: var(--muted); margin: -2px 0 14px; }
 
-  .seg { display: flex; border: 1px solid var(--line); border-radius: 11px; overflow: hidden; }
-  .seg button { flex: 1; padding: 13px 0; font-size: 16px; font-weight: 600; color: var(--muted); background: var(--surface); }
-  .seg button + button { border-left: 1px solid var(--line); }
-  .seg button.on { background: var(--ink); color: var(--bg); }
+  .seg { display: flex; gap: 10px; }
+  .seg button { flex: 1; padding: 16px 0; border-radius: 12px; background: var(--surface); border: 1px solid var(--line);
+                font-size: 16px; font-weight: 600; color: var(--muted); }
+  .seg button.on { background: var(--ink); border-color: var(--ink); color: var(--bg); }
 
-  .prow { display: flex; align-items: center; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .rowcard { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 4px 14px; }
+  .prow { display: flex; align-items: center; gap: 11px; padding: 12px 0; border-bottom: 1px solid var(--line); }
   .prow:last-child { border-bottom: none; }
-  .pnum { font-family: var(--serif); font-size: 15px; color: var(--muted); width: 16px; text-align: center; flex: 0 0 auto; }
+  .pnum { width: 27px; height: 27px; border-radius: 8px; color: #fff; display: flex; align-items: center; justify-content: center;
+          font-family: var(--serif); font-size: 14px; font-weight: 600; flex: 0 0 auto; }
   .pname { flex: 1; min-width: 0; background: transparent; border: none; border-bottom: 1px solid transparent;
            color: var(--ink); padding: 8px 2px; font-size: 16px; }
   .pname:focus { outline: none; border-bottom-color: var(--line); }
-  .pname::placeholder { color: var(--muted); }
+  .pname::placeholder { color: var(--muted-2); }
   .fsel { flex: 0 0 auto; background: var(--surface-2); border: none; border-radius: 8px;
-          color: var(--ink); padding: 9px 10px; font-size: 14px; max-width: 40vw; font-weight: 600; }
-  .ord { display: flex; gap: 2px; flex: 0 0 auto; }
-  .ord button { width: 28px; height: 28px; border-radius: 7px; color: var(--muted); font-size: 11px; line-height: 1; }
-  .ord button:active { background: var(--surface-2); }
+          color: var(--ink); padding: 9px 10px; font-size: 14px; max-width: 34vw; font-weight: 600; }
+  .ord { display: flex; flex-direction: column; gap: 3px; flex: 0 0 auto; }
+  .ord button { width: 26px; height: 20px; border-radius: 6px; color: var(--muted-2); font-size: 9px; line-height: 1; background: var(--surface-2); }
+  .ord button:disabled { opacity: 0.3; }
 
-  .primary { width: 100%; padding: 16px; border-radius: 12px; background: var(--ink); color: var(--bg);
-             font-size: 16px; font-weight: 600; letter-spacing: 0.01em; }
+  .primary { width: 100%; padding: 17px; border-radius: 13px; background: var(--ink); color: var(--bg);
+             font-size: 16px; font-weight: 600; letter-spacing: 0.01em; margin-top: 4px; }
   .primary:disabled { opacity: 0.35; }
   .ghost { width: 100%; padding: 14px; color: var(--muted); font-size: 14px; }
   .warn-txt { color: var(--danger); font-size: 13px; margin-top: 12px; text-align: center; }
 
-  /* ---------- Game header ---------- */
+  /* ---------- Header ---------- */
   header.hdr { position: sticky; top: 0; z-index: 20; background: var(--bg);
                border-bottom: 1px solid var(--line); padding-top: env(safe-area-inset-top); }
   .hdr-in { padding: 14px 20px; max-width: 600px; margin: 0 auto; }
   .hdr-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
-  .round-pill { font-family: var(--serif); font-size: 15px; color: var(--ink); }
-  .iconbtn { color: var(--muted); font-size: 13px; padding: 4px 2px; }
+  .round-pill { font-family: var(--serif); font-size: 16px; color: var(--ink); }
+  .iconbtn { color: var(--muted); font-size: 13px; font-weight: 600; padding: 7px 13px; border: 1px solid var(--line); border-radius: 9px; }
 
-  .scoreboard { display: flex; gap: 20px; overflow-x: auto; scrollbar-width: none; }
+  .scoreboard { display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; margin: 0 -20px; padding: 0 20px; }
   .scoreboard::-webkit-scrollbar { display: none; }
-  .sb { flex: 0 0 auto; }
-  .sb .fname { display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--muted); white-space: nowrap; }
-  .sb .smono { width: 16px; height: 16px; border-radius: 5px; font-size: 10px; flex: 0 0 auto; }
-  .sb.active .fname { color: var(--ink); font-weight: 600; }
-  .sb .vprow { display: flex; align-items: center; gap: 8px; margin-top: 5px; }
-  .sb .vp { font-family: var(--serif); font-size: 22px; font-weight: 600; line-height: 1; min-width: 16px; }
+  .sb { flex: 0 0 auto; min-width: 116px; background: var(--surface); border: 1px solid var(--line); border-radius: 13px; padding: 10px 12px; }
+  .sb.active { border-color: var(--fc); box-shadow: inset 3px 0 0 var(--fc); }
+  .sb-top { display: flex; align-items: center; gap: 8px; }
+  .sb .sicon { width: 22px; height: 22px; border-radius: 6px; display: flex; align-items: center; justify-content: center; flex: 0 0 auto; }
+  .sb .sicon svg { width: 14px; height: 14px; color: #fff; }
+  .sb .sname { font-size: 12.5px; color: var(--muted); white-space: nowrap; font-weight: 600; overflow: hidden; text-overflow: ellipsis; }
+  .sb.active .sname { color: var(--ink); }
+  .sb .vprow { display: flex; align-items: center; justify-content: space-between; margin-top: 9px; }
+  .sb .vp { font-family: var(--serif); font-size: 24px; font-weight: 600; line-height: 1; }
   .sb.active .vp { color: var(--fc); }
-  .vpbtns button { width: 24px; height: 24px; border-radius: 6px; color: var(--muted); font-size: 16px; line-height: 1; }
+  .vpbtns { display: flex; gap: 5px; }
+  .vpbtns button { width: 26px; height: 26px; border-radius: 7px; border: 1px solid var(--line); color: var(--muted); font-size: 16px; line-height: 1; }
   .vpbtns button:active { background: var(--surface-2); }
 
   /* ---------- Turn body ---------- */
   main { padding: 22px 0 130px; }
-  .now { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; }
-  .now .badge { width: 46px; height: 46px; border-radius: 13px; background: var(--fc); font-size: 20px; flex: 0 0 auto; }
-  .now h2 { font-family: var(--serif); font-size: 24px; font-weight: 600; letter-spacing: -0.01em; }
-  .now .sub { font-size: 12px; color: var(--muted); margin-top: 2px; letter-spacing: 0.02em; }
+  .now { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
+  .now .badge { width: 48px; height: 48px; border-radius: 14px; background: var(--fc); flex: 0 0 auto;
+                display: flex; align-items: center; justify-content: center; }
+  .now .badge svg { width: 27px; height: 27px; color: #fff; }
+  .now h2 { font-family: var(--serif); font-size: 25px; font-weight: 600; letter-spacing: -0.01em; }
+  .now .sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
 
-  .phases { display: flex; gap: 26px; border-bottom: 1px solid var(--line); }
-  .phases button { padding: 0 0 12px; font-size: 15px; font-weight: 600; color: var(--muted); position: relative; margin-bottom: -1px; }
-  .phases button.on { color: var(--fc); }
-  .phases button.on::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--fc); border-radius: 2px; }
-  .phase-note { font-family: var(--serif); font-style: italic; font-size: 15px; color: var(--muted); margin: 18px 0 6px; line-height: 1.5; }
+  .phases { display: flex; gap: 4px; background: var(--surface-2); border-radius: 14px; padding: 4px; margin-bottom: 2px; }
+  .phases button { flex: 1; padding: 9px 4px 8px; border-radius: 10px; color: var(--muted);
+                   display: flex; flex-direction: column; align-items: center; gap: 1px; }
+  .phases button .pt-t { font-size: 14.5px; font-weight: 600; }
+  .phases button .pt-s { font-family: var(--serif); font-style: italic; font-size: 11px; color: var(--muted-2); }
+  .phases button.on { background: var(--surface); box-shadow: 0 1px 3px rgba(43,39,33,0.09); }
+  .phases button.on .pt-t { color: var(--fc); }
+  .phases button.on .pt-s { color: var(--muted); }
+
+  .phase-note { font-family: var(--serif); font-style: italic; font-size: 15.5px; color: var(--muted); margin: 20px 0 4px; line-height: 1.5; }
 
   .step { display: flex; gap: 14px; padding: 15px 0; border-bottom: 1px solid var(--line); align-items: flex-start; cursor: pointer; }
   .step:last-child { border-bottom: none; }
-  .chk { width: 20px; height: 20px; border-radius: 6px; border: 1.5px solid var(--line); flex: 0 0 auto; margin-top: 2px;
+  .chk { width: 21px; height: 21px; border-radius: 6px; border: 1.5px solid var(--muted-2); flex: 0 0 auto; margin-top: 2px;
          display: flex; align-items: center; justify-content: center; color: #fff; font-size: 12px; }
   .step.done .chk { background: var(--fc); border-color: var(--fc); }
   .step .body { flex: 1; min-width: 0; }
@@ -122,13 +136,34 @@
   .step .n.warn { color: var(--warn); font-weight: 500; }
   .actname { font-weight: 600; }
 
-  .reminder { margin-top: 26px; padding: 14px 16px; background: var(--surface); border: 1px solid var(--line);
-              border-radius: 10px; font-size: 13px; color: var(--muted); line-height: 1.5; }
+  .reminder { margin-top: 24px; padding: 14px 16px; background: var(--surface); border: 1px solid var(--line);
+              border-left: 3px solid var(--fc); border-radius: 10px; font-size: 13px; color: var(--muted); line-height: 1.5; }
+  .reminder .rem-h { margin-bottom: 7px; }
+  .reminder .rem-item + .rem-item { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
   .reminder b { color: var(--ink); font-weight: 600; }
 
+  /* ---------- Scoring ---------- */
+  .scorebar { margin: 22px 0 4px; }
+  .scorebar > .caps { display: block; margin-bottom: 10px; }
+  .scorechips { display: flex; flex-wrap: wrap; gap: 7px; }
+  .scorechip { padding: 9px 13px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface);
+               color: var(--ink); font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
+  .scorechip .plus { color: var(--muted-2); font-weight: 700; font-size: 14px; }
+  .scorechip.open { border-color: var(--fc); color: var(--fc); }
+  .scorechip.open .plus { color: var(--fc); }
+  .padwrap { margin-top: 11px; }
+  .pad-hint { font-size: 12px; color: var(--muted); margin-bottom: 8px; line-height: 1.4; }
+  .scorepad { display: flex; gap: 7px; }
+  .scorepad button { width: 40px; height: 40px; border-radius: 11px; border: 1px solid var(--line); background: var(--surface);
+                     font-family: var(--serif); font-size: 17px; font-weight: 600; color: var(--ink); }
+  .scorepad button:active { background: var(--fc); color: #fff; border-color: var(--fc); }
+  .sb .vp.bump { animation: vpbump .35s ease; }
+  @keyframes vpbump { 0% { transform: scale(1); } 40% { transform: scale(1.35); } 100% { transform: scale(1); } }
+
   /* ---------- Eyrie Decree ---------- */
-  .decree { margin: 6px 0 22px; }
-  .decree h3 { font-family: var(--serif); font-size: 18px; font-weight: 600; margin-bottom: 14px; }
+  .decree { margin: 4px 0 20px; }
+  .decree-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 14px; }
+  .decree-head h3 { font-family: var(--serif); font-size: 19px; font-weight: 600; }
   .leaderbar { display: flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; margin-bottom: 14px; }
   .leaderbar button { flex: 1; padding: 11px 2px; font-size: 12.5px; font-weight: 600; color: var(--muted); background: var(--surface); }
   .leaderbar button + button { border-left: 1px solid var(--line); }
@@ -137,8 +172,8 @@
   .leader-ability b { color: var(--ink); }
 
   .cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 16px; }
-  .col { background: var(--surface); border: 1px solid var(--line); border-radius: 9px; padding: 9px 5px; min-height: 88px; }
-  .col.sel { border-color: var(--bird); background: #fff; }
+  .col { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 9px 5px; min-height: 90px; }
+  .col.sel { border-color: var(--bird); box-shadow: inset 0 0 0 1px var(--bird); }
   .col h4 { font-size: 10px; text-align: center; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em;
             margin-bottom: 8px; font-weight: 700; }
   .col .cards { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; }
@@ -153,7 +188,7 @@
   .addrow .mini { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
   .addrow .mini b { color: var(--ink); }
   .suitbtns { display: flex; gap: 8px; }
-  .suitbtns button { flex: 1; padding: 11px 0; border-radius: 8px; color: #fff; font-size: 13px; font-weight: 600; }
+  .suitbtns button { flex: 1; padding: 12px 0; border-radius: 9px; color: #fff; font-size: 13px; font-weight: 600; }
   .suitbtns button.rabbit { color: #3a2f00; }
   .suitbtns button:disabled { opacity: 0.3; }
   .decree-actions { display: flex; gap: 8px; margin-top: 12px; }
@@ -164,26 +199,26 @@
   .bottombar { position: fixed; bottom: 0; left: 0; right: 0; z-index: 30; background: var(--bg); border-top: 1px solid var(--line);
                padding: 12px 20px calc(12px + env(safe-area-inset-bottom)); }
   .bottombar-in { max-width: 600px; margin: 0 auto; display: flex; gap: 10px; }
-  .next { flex: 1; padding: 16px; border-radius: 12px; background: var(--fc); color: #fff; font-size: 16px; font-weight: 600; }
-  .phase-nav { flex: 0 0 auto; padding: 16px 20px; border-radius: 12px; border: 1px solid var(--line); color: var(--muted); font-size: 16px; }
+  .next { flex: 1; padding: 16px; border-radius: 13px; background: var(--fc); color: #fff; font-size: 16px; font-weight: 600; }
+  .phase-nav { flex: 0 0 auto; padding: 16px 20px; border-radius: 13px; border: 1px solid var(--line); color: var(--muted); font-size: 16px; }
 
   /* ---------- Modal ---------- */
-  .modal-bg { position: fixed; inset: 0; background: rgba(44,40,35,0.35); backdrop-filter: blur(2px); z-index: 50;
+  .modal-bg { position: fixed; inset: 0; background: rgba(43,39,33,0.4); backdrop-filter: blur(2px); z-index: 50;
               display: flex; align-items: center; justify-content: center; padding: 24px; }
-  .modal { background: var(--surface); border-radius: 16px; padding: 24px; max-width: 380px; width: 100%;
-           box-shadow: 0 12px 40px rgba(44,40,35,0.18); }
-  .modal h3 { font-family: var(--serif); font-size: 20px; font-weight: 600; margin-bottom: 10px; }
+  .modal { background: var(--surface); border-radius: 18px; padding: 24px; max-width: 380px; width: 100%;
+           box-shadow: 0 16px 44px rgba(43,39,33,0.22); }
+  .modal h3 { font-family: var(--serif); font-size: 21px; font-weight: 600; margin-bottom: 10px; }
   .modal p { font-size: 14px; color: var(--muted); margin: 0 0 16px; line-height: 1.5; }
   .modal ol { font-size: 13.5px; color: var(--ink); margin: 0 0 18px; padding-left: 20px; line-height: 1.5; }
   .modal ol li { margin-bottom: 8px; }
   .modal .mini { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
   .modal .row { display: flex; gap: 10px; }
-  .modal .row button { flex: 1; padding: 13px; border-radius: 10px; font-size: 14px; font-weight: 600; }
+  .modal .row button { flex: 1; padding: 13px; border-radius: 11px; font-size: 14px; font-weight: 600; }
   .btn-cancel { background: var(--surface-2); color: var(--muted); }
   .btn-confirm { background: var(--danger); color: #fff; }
   .btn-primary2 { background: var(--ink); color: var(--bg); }
   .leaderpick { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px; }
-  .leaderpick button { padding: 13px 8px; border-radius: 10px; background: var(--surface-2); color: var(--ink); font-size: 13.5px; font-weight: 600; }
+  .leaderpick button { padding: 13px 8px; border-radius: 11px; background: var(--surface-2); color: var(--ink); font-size: 13.5px; font-weight: 600; }
   .leaderpick button:disabled { opacity: 0.35; text-decoration: line-through; }
 </style>
 </head>
@@ -192,13 +227,8 @@
 <!-- ============ SETUP ============ -->
 <div id="setup" class="wrap setup">
   <div class="brand">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M12 22V5"/>
-      <path d="M12 12c-3 0-5-1.6-5.8-4.6C9.4 7 12 8.4 12 12z"/>
-      <path d="M12 8.5c.5-2.6 2.4-4.2 5.4-4.5C17 6.6 15 8.5 12 8.5z"/>
-      <path d="M12 16c-2.6 0-4.4-1.4-5.2-4C9.6 11.6 12 12.8 12 16z"/>
-    </svg>
-    <h1>Root — Turn Guide</h1>
+    <h1>Root</h1>
+    <div class="caps brand-sub">Turn Guide</div>
     <p>Walks you through your own turn, phase by phase.<br>It guides you — it doesn't police the table.</p>
   </div>
 
@@ -212,8 +242,9 @@
   </div>
 
   <div class="section">
-    <span class="caps">Who's who &nbsp;·&nbsp; order = turn order</span>
-    <div id="playerRows"></div>
+    <span class="caps">Who's who</span>
+    <div class="hint">Order sets turn order — reorder to match the table.</div>
+    <div class="rowcard" id="playerRows"></div>
     <div class="warn-txt hidden" id="dupWarn">Each faction can only be played once.</div>
   </div>
 
@@ -235,7 +266,7 @@
 
   <main class="wrap">
     <div class="now">
-      <div class="badge mono" id="nowBadge">M</div>
+      <div class="badge" id="nowBadge"></div>
       <div>
         <h2 id="nowName">Marquise de Cat</h2>
         <div class="sub" id="nowSub">Your turn</div>
@@ -243,9 +274,9 @@
     </div>
 
     <div class="phases" id="phaseTabs">
-      <button data-p="birdsong">Birdsong</button>
-      <button data-p="daylight">Daylight</button>
-      <button data-p="evening">Evening</button>
+      <button data-p="birdsong"><span class="pt-t">Birdsong</span><span class="pt-s">dawn · plan</span></button>
+      <button data-p="daylight"><span class="pt-t">Daylight</span><span class="pt-s">midday · act</span></button>
+      <button data-p="evening"><span class="pt-t">Evening</span><span class="pt-s">dusk · resolve</span></button>
     </div>
 
     <div id="phaseBody"></div>
@@ -267,6 +298,19 @@
 /* ===================== FACTION DATA ===================== */
 const SUITS = { fox:"Fox", rabbit:"Rabbit", mouse:"Mouse", bird:"Bird" };
 const SUIT_ABBR = { fox:"F", rabbit:"R", mouse:"M", bird:"B" };
+
+const FACTION_ICONS = {
+  marquise: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.8 4.6 8 7.6a7.6 7.6 0 0 1 8 0l3.2-3v5c0 4-3 6.8-7.2 6.8S4.8 13.6 4.8 9.6z"/><path d="M9.6 10.4h.01M14.4 10.4h.01"/><path d="M10.8 12.8c.7.5 1.7.5 2.4 0"/></svg>',
+  eyrie: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5C11 5 6 11 6 18c7 0 13-6 13-13Z"/><path d="M8.5 15.5 16.5 7.5"/></svg>',
+  woodland: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7.4 11.2V7.9a1.05 1.05 0 0 1 2.1 0v1.9h.5V6.6a1.05 1.05 0 0 1 2.1 0v3.2h.5V6.9a1.05 1.05 0 0 1 2.1 0v2.9h.5V8.5a1.05 1.05 0 0 1 2.1 0V13c0 3.1-2.2 5.4-5.3 5.4S7.4 16.1 7.4 13z"/><path d="M7.6 11.4 6.1 9.6a1.05 1.05 0 0 1 1.7-1.2L9 10.1z"/></svg>',
+  vagabond: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 9V7.3a3.5 3.5 0 0 1 7 0V9"/><rect x="5.5" y="9" width="13" height="9.5" rx="2.4"/><path d="M5.5 12.6h13"/></svg>'
+};
+
+const PHASE_META = {
+  birdsong: { title:"Birdsong", sub:"dawn · plan" },
+  daylight: { title:"Daylight", sub:"midday · act" },
+  evening:  { title:"Evening",  sub:"dusk · resolve" }
+};
 
 const FACTIONS = {
   marquise: {
@@ -297,7 +341,11 @@ const FACTIONS = {
         ]
       }
     },
-    reminder: "<b>Field Hospitals</b> (any time): when your warriors are removed, you may spend a card matching that clearing to move them to the clearing with your Keep."
+    reminders: [
+      "<b>Field Hospitals</b> (any time): when your warriors are removed, you may spend a card matching that clearing to move them to the clearing with your Keep.",
+      "<b>The Keep</b>: while your Keep token is on the map, enemies cannot move warriors into its clearing.",
+      "<b>Scoring</b>: you score the VP printed on your building track each time you Build — the more of that building already placed, the more points."
+    ]
   },
 
   eyrie: {
@@ -326,7 +374,11 @@ const FACTIONS = {
         ]
       }
     },
-    reminder: "<b>Turmoil</b>: if you can't fully resolve any Decree card, tap <i>Turmoil</i> below. You'll lose 1 VP per bird card, purge the Decree, and depose your leader."
+    reminders: [
+      "<b>Turmoil</b>: if you can't fully resolve any Decree card, tap <i>Turmoil</i> below. You lose 1 VP per bird card, purge the Decree, and depose your leader.",
+      "<b>Disdain for Trade</b>: when you craft, you score only 1 VP per item (whatever its printed value) — unless your leader is the Builder.",
+      "<b>Scoring</b>: each Evening you score for roosts on the map — the more roosts, the more points (see your board)."
+    ]
   },
 
   woodland: {
@@ -358,7 +410,12 @@ const FACTIONS = {
         ]
       }
     },
-    reminder: "<b>Outrage</b> (any time): when an enemy removes your sympathy, or moves/battles into a sympathetic clearing, they must give you a matching card (or draw one at random) — add it to your Supporters."
+    reminders: [
+      "<b>Outrage</b> (any time): when an enemy removes your sympathy, or moves/battles into a sympathetic clearing, they must give you a matching card (or draw one at random) — add it to your Supporters.",
+      "<b>Guerrilla War</b>: when you are the <i>defender</i> in battle, you deal hits equal to the <i>higher</i> roll; the attacker deals the lower.",
+      "<b>Supporters limit</b>: you may hold at most 5 supporters — unless you have a base on the map, then there's no limit.",
+      "<b>Scoring</b>: you score VP each time you place a sympathy token (Spread Sympathy or Organize) — see your sympathy track."
+    ]
   },
 
   vagabond: {
@@ -393,8 +450,40 @@ const FACTIONS = {
         ]
       }
     },
-    reminder: "<b>Relationships</b>: Aiding a faction moves you toward Allied; battling them makes you Hostile (costs an extra boot to move in). Watch your exhausted & damaged items — they limit what you can do."
+    reminders: [
+      "<b>Relationships</b>: Aiding a faction moves you toward Allied; battling one makes you Hostile (and it costs an extra boot to move into their warriors).",
+      "<b>Taking damage</b>: each hit against you damages one item (flip it) — damaged items can't be used until repaired with a hammer.",
+      "<b>Nimble</b>: you may move out of and into clearings regardless of who rules them. You never rule clearings yourself.",
+      "<b>Scoring</b>: score by Exploring ruins (+1), completing Quests, Aiding allied factions, crafting, and removing enemy pieces in battle."
+    ]
   }
+};
+
+/* ===================== SCORING (assisted VP) ===================== */
+const SCORING = {
+  marquise: [
+    { label:"Built a building", pad:true, hint:"Score the VP shown on the space uncovered on your building track." },
+    { label:"Crafted an item", pad:true, max:3, hint:"Score the item's printed VP." },
+    { label:"Removed enemy piece", amt:1 }
+  ],
+  eyrie: [
+    { label:"Score for roosts", pad:true, hint:"Evening: VP for the number of roosts on the map (see your board)." },
+    { label:"Crafted an item", amt:1 },
+    { label:"Removed enemy piece", amt:1 }
+  ],
+  woodland: [
+    { label:"Placed sympathy", pad:true, hint:"Score the VP shown on your sympathy track." },
+    { label:"Organized", pad:true, hint:"Removed a warrior to place sympathy — score the track VP." },
+    { label:"Crafted an item", pad:true, max:3, hint:"Score the item's printed VP." },
+    { label:"Removed enemy piece", amt:1 }
+  ],
+  vagabond: [
+    { label:"Explored a ruin", amt:1 },
+    { label:"Completed a quest", pad:true, hint:"Reward: draw 2 cards, OR score the VP shown on the quest." },
+    { label:"Aided an ally", pad:true, hint:"Score VP based on your standing with that faction." },
+    { label:"Crafted an item", pad:true, max:3, hint:"Score the item's printed VP." },
+    { label:"Removed enemy piece", amt:1 }
+  ]
 };
 
 const EYRIE_LEADERS = {
@@ -461,15 +550,19 @@ function renderPlayerRows(){
       return `<option value="${k}" ${sel}>${FACTIONS[k].short}</option>`;
     }).join("");
     row.innerHTML = `
-      <div class="pnum">${i+1}</div>
+      <div class="pnum" style="background:${cssColor(FACTIONS[p.faction].cssVar)}">${i+1}</div>
       <input class="pname" placeholder="Player ${i+1}" value="${p.name.replace(/"/g,'&quot;')}">
       <select class="fsel">${opts}</select>
       <div class="ord">
-        <button data-up="${i}" ${i===0?'disabled style="opacity:.3"':''}>▲</button>
-        <button data-down="${i}" ${i===setupCfg.count-1?'disabled style="opacity:.3"':''}>▼</button>
+        <button data-up="${i}" ${i===0?'disabled':''}>▲</button>
+        <button data-down="${i}" ${i===setupCfg.count-1?'disabled':''}>▼</button>
       </div>`;
     row.querySelector(".pname").oninput = e=>{ p.name = e.target.value; };
-    row.querySelector(".fsel").onchange = e=>{ p.faction = e.target.value; validateSetup(); };
+    row.querySelector(".fsel").onchange = e=>{
+      p.faction = e.target.value;
+      row.querySelector(".pnum").style.background = cssColor(FACTIONS[p.faction].cssVar);
+      validateSetup();
+    };
     const up = row.querySelector("[data-up]"); const dn = row.querySelector("[data-down]");
     if (up) up.onclick = ()=> moveRow(i,-1);
     if (dn) dn.onclick = ()=> moveRow(i,1);
@@ -590,7 +683,7 @@ function render(){
   document.documentElement.style.setProperty("--fc", fc);
 
   document.getElementById("roundPill").textContent = "Round " + state.round;
-  document.getElementById("nowBadge").textContent = f.letter;
+  document.getElementById("nowBadge").innerHTML = FACTION_ICONS[p.faction];
   document.getElementById("nowName").textContent = p.name;
   document.getElementById("nowSub").textContent = f.name + " · your turn";
 
@@ -613,11 +706,12 @@ function renderScoreboard(){
   host.innerHTML = "";
   state.players.forEach((p,idx)=>{
     const f = FACTIONS[p.faction];
+    const fcCol = cssColor(f.cssVar);
     const el = document.createElement("div");
     el.className = "sb" + (idx===state.turnIndex ? " active":"");
-    el.style.setProperty("--fc", cssColor(f.cssVar));
+    el.style.setProperty("--fc", fcCol);
     el.innerHTML = `
-      <div class="fname"><span class="smono mono" style="background:${cssColor(f.cssVar)}">${f.letter}</span>${p.name}</div>
+      <div class="sb-top"><span class="sicon" style="background:${fcCol}">${FACTION_ICONS[p.faction]}</span><span class="sname">${p.name}</span></div>
       <div class="vprow">
         <span class="vp">${p.vp}</span>
         <span class="vpbtns"><button data-dec="${idx}">−</button><button data-inc="${idx}">+</button></span>
@@ -653,7 +747,6 @@ function renderPhaseBody(){
     const done = checks.includes(i);
     const el = document.createElement("div");
     el.className = "step" + (done?" done":"");
-    const warnCls = s.warn ? "warn" : "";
     const noteHtml = s.warn ? `<div class="n warn">${s.warn}</div>` : (s.n ? `<div class="n">${s.n}</div>` : "");
     el.innerHTML = `
       <div class="chk">${done?"✓":""}</div>
@@ -665,12 +758,79 @@ function renderPhaseBody(){
     host.appendChild(el);
   });
 
-  if (f.reminder){
+  // assisted scoring panel
+  host.appendChild(renderScorePanel(p));
+
+  const rem = f.reminders || (f.reminder ? [f.reminder] : []);
+  if (rem.length){
     const r = document.createElement("div");
     r.className = "reminder";
-    r.innerHTML = f.reminder;
+    r.innerHTML = `<div class="caps rem-h">Keep in mind</div>` + rem.map(x=>`<div class="rem-item">${x}</div>`).join("");
     host.appendChild(r);
   }
+}
+
+/* ===================== ASSISTED SCORING ===================== */
+function renderScorePanel(p){
+  const chips = SCORING[p.faction] || [];
+  const wrap = document.createElement("div");
+  wrap.className = "scorebar";
+  wrap.innerHTML = `<span class="caps">Score points — tap to add</span>`;
+  const row = document.createElement("div");
+  row.className = "scorechips";
+  const padHost = document.createElement("div");
+  chips.forEach(chip=>{
+    const b = document.createElement("button");
+    b.className = "scorechip";
+    if (chip.amt){
+      b.innerHTML = `${chip.label} <span class="plus">+${chip.amt}</span>`;
+      b.onclick = ()=> addScore(p, chip.amt);
+    } else {
+      b.innerHTML = `${chip.label} <span class="plus">＋</span>`;
+      b.onclick = ()=> togglePad(b, padHost, p, chip);
+    }
+    row.appendChild(b);
+  });
+  wrap.appendChild(row);
+  wrap.appendChild(padHost);
+  return wrap;
+}
+
+function addScore(p, n){
+  p.vp = Math.max(0, p.vp + n);
+  save(); renderScoreboard(); bumpVP();
+}
+
+function togglePad(btn, host, p, chip){
+  const wasOpen = btn.classList.contains("open");
+  host.innerHTML = "";
+  document.querySelectorAll(".scorechip.open").forEach(x=>x.classList.remove("open"));
+  if (wasOpen) return;
+  btn.classList.add("open");
+  const box = document.createElement("div");
+  box.className = "padwrap";
+  if (chip.hint){
+    const h = document.createElement("div");
+    h.className = "pad-hint";
+    h.textContent = chip.hint;
+    box.appendChild(h);
+  }
+  const pad = document.createElement("div");
+  pad.className = "scorepad";
+  const maxN = chip.max || 5;
+  for (let n=0;n<=maxN;n++){
+    const nb = document.createElement("button");
+    nb.textContent = n;
+    nb.onclick = ()=>{ if (n>0) addScore(p, n); btn.classList.remove("open"); host.innerHTML = ""; };
+    pad.appendChild(nb);
+  }
+  box.appendChild(pad);
+  host.appendChild(box);
+}
+
+function bumpVP(){
+  const el = document.querySelector(".sb.active .vp");
+  if (el){ void el.offsetWidth; el.classList.add("bump"); }
 }
 
 function getChecks(){
@@ -692,7 +852,7 @@ function renderDecree(p){
   wrap.className = "decree";
 
   // Leader selection (must pick before decree is meaningful)
-  wrap.innerHTML = `<h3>The Decree</h3>`;
+  wrap.innerHTML = `<div class="decree-head"><h3>The Decree</h3><span class="caps">${state.phase==="birdsong"?"Add cards":"Resolve L→R"}</span></div>`;
 
   const lb = document.createElement("div");
   lb.className = "leaderbar";
@@ -864,6 +1024,7 @@ function openTurmoil(p){
   const avail = Object.keys(EYRIE_LEADERS).filter(k=> !E.usedLeaders.includes(k) && k!==E.leader);
   const resetNeeded = avail.length===0;
   const pickList = (resetNeeded ? Object.keys(EYRIE_LEADERS).filter(k=>k!==E.leader) : avail);
+  const currentName = E.leader ? EYRIE_LEADERS[E.leader].name : "your leader";
 
   modal(`
     <h3>Turmoil</h3>
@@ -871,10 +1032,10 @@ function openTurmoil(p){
     <ol>
       <li><b>Humiliate</b> — lose <b>${birds} VP</b> (1 per bird card, viziers included).</li>
       <li><b>Purge</b> — discard all Decree cards except your Loyal Viziers.</li>
-      <li><b>Depose</b> — retire ${EYRIE_LEADERS[E.leader?.length?E.leader:'']?.name || (E.leader?EYRIE_LEADERS[E.leader].name:'your leader')}, choose a new leader below.${resetNeeded?" <i>(All leaders were used — they reset face-up.)</i>":""}</li>
+      <li><b>Depose</b> — retire ${currentName}, choose a new leader below.${resetNeeded?" <i>(All leaders were used — they reset face-up.)</i>":""}</li>
       <li><b>Rest</b> — end Daylight, jump to Evening.</li>
     </ol>
-    <div class="mini" style="font-size:12px;color:var(--muted);margin-bottom:6px;">New leader:</div>
+    <div class="mini">New leader:</div>
     <div class="leaderpick" id="turmoilLeaders">
       ${pickList.map(k=>`<button data-k="${k}">${EYRIE_LEADERS[k].name}</button>`).join("")}
     </div>
