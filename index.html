@@ -87,6 +87,10 @@
   .hdr-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
   .round-pill { font-family: var(--serif); font-size: 16px; color: var(--ink); }
   .iconbtn { color: var(--muted); font-size: 13px; font-weight: 600; padding: 7px 13px; border: 1px solid var(--line); border-radius: 9px; }
+  .hdr-right { display: flex; align-items: center; gap: 10px; }
+  .synctag { font-size: 11px; color: var(--muted); font-weight: 600; display: inline-flex; align-items: center; gap: 5px; }
+  .synctag .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--muted-2); }
+  .synctag .dot.on { background: var(--ok); }
 
   .scoreboard { display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; margin: 0 -20px; padding: 0 20px; }
   .scoreboard::-webkit-scrollbar { display: none; }
@@ -258,7 +262,10 @@
     <div class="hdr-in">
       <div class="hdr-top">
         <span class="round-pill" id="roundPill">Round 1</span>
-        <button class="iconbtn" id="menuBtn">Menu</button>
+        <div class="hdr-right">
+          <span id="syncStatus" class="synctag hidden"></span>
+          <button class="iconbtn" id="menuBtn">Menu</button>
+        </div>
       </div>
       <div class="scoreboard" id="scoreboard"></div>
     </div>
@@ -294,6 +301,25 @@
 
 <script>
 "use strict";
+
+/* ===================== CLOUD SYNC CONFIG =====================
+   Multi-device sync (all devices on the link share ONE game).
+   To turn it on: create a free Firebase project, enable Realtime
+   Database, and paste your web config below (replace every PASTE_*).
+   Until then the app runs local-only, exactly as before. */
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyBqm3KkzrnljT2kXkfAaipYGqQE85o-ytU",
+  authDomain: "root-turn-guide.firebaseapp.com",
+  databaseURL: "https://root-turn-guide-default-rtdb.firebaseio.com",
+  projectId: "root-turn-guide",
+  storageBucket: "root-turn-guide.firebasestorage.app",
+  messagingSenderId: "201774632754",
+  appId: "1:201774632754:web:042f939be7e6365f90112b"
+};
+window.__FIREBASE_CONFIG = FIREBASE_CONFIG;
+const clientId = Math.random().toString(36).slice(2, 10);
+window.__clientId = clientId;
+let applyingRemote = false;
 
 /* ===================== FACTION DATA ===================== */
 const SUITS = { fox:"Fox", rabbit:"Rabbit", mouse:"Mouse", bird:"Bird" };
@@ -1087,9 +1113,10 @@ function openMenu(){
   `);
   document.getElementById("mResume").onclick = closeModal;
   document.getElementById("mNew").onclick = ()=>{
-    if (confirm("Start a new game? Current game will be cleared.")){
-      localStorage.removeItem(STORE_KEY);
-      location.reload();
+    if (confirm("Start a new game? This clears the game on every synced device.")){
+      const done = ()=>{ localStorage.removeItem(STORE_KEY); location.reload(); };
+      if (window.CloudSync){ Promise.resolve(window.CloudSync.clear()).finally(done); }
+      else done();
     }
   };
 }
@@ -1103,7 +1130,10 @@ function modal(html){
 function closeModal(){ document.getElementById("modalRoot").innerHTML = ""; }
 
 /* ===================== PERSISTENCE ===================== */
-function save(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){} }
+function save(){
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){}
+  if (!applyingRemote && state && window.CloudSync) window.CloudSync.push(state);
+}
 function load(){
   try{
     const raw = localStorage.getItem(STORE_KEY);
@@ -1114,8 +1144,66 @@ function load(){
   }catch(e){ return null; }
 }
 
+/* ===================== CLOUD SYNC GLUE ===================== */
+function applyRemoteState(remote){
+  if (!remote || !remote.players || !remote.players.length) return;
+  applyingRemote = true;
+  state = remote;
+  document.getElementById("setup").classList.add("hidden");
+  document.getElementById("game").classList.remove("hidden");
+  bindGameControls();
+  closeModal();
+  render();
+  applyingRemote = false;
+}
+window.applyRemoteState = applyRemoteState;
+
+function applyRemoteReset(){
+  // another device chose New game; reset this one too (guard prevents reload loop)
+  if (state){ state = null; try{ localStorage.removeItem(STORE_KEY); }catch(e){} location.reload(); }
+}
+window.applyRemoteReset = applyRemoteReset;
+
+function setSyncStatus(on){
+  const el = document.getElementById("syncStatus");
+  if (!el) return;
+  el.classList.remove("hidden");
+  el.innerHTML = on ? '<span class="dot on"></span>Synced' : '<span class="dot"></span>Connecting…';
+}
+window.__setSync = setSyncStatus;
+
 /* ===================== BOOT ===================== */
 initSetup();
+</script>
+<script type="module">
+(async () => {
+  const CFG = window.__FIREBASE_CONFIG;
+  if (!CFG || /PASTE_/.test(JSON.stringify(CFG))) return; // sync stays off until config is added
+  try {
+    const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js");
+    const { getDatabase, ref, onValue, set } = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js");
+    const app = initializeApp(CFG);
+    const db = getDatabase(app);
+    const gameRef = ref(db, "shared/game");
+    window.CloudSync = {
+      push(s){
+        const p = JSON.parse(JSON.stringify(s));
+        p._by = window.__clientId; p._rev = Date.now();
+        return set(gameRef, p).catch(()=>{});
+      },
+      clear(){ return set(gameRef, null).catch(()=>{}); }
+    };
+    onValue(gameRef, (snap)=>{
+      const v = snap.val();
+      if (v === null){ window.applyRemoteReset && window.applyRemoteReset(); return; }
+      if (v._by === window.__clientId) return;           // ignore our own echo
+      const clean = Object.assign({}, v);
+      delete clean._by; delete clean._rev;
+      window.applyRemoteState && window.applyRemoteState(clean);
+    });
+    onValue(ref(db, ".info/connected"), (snap)=>{ window.__setSync && window.__setSync(!!snap.val()); });
+  } catch(e){ console.warn("Cloud sync init failed:", e); }
+})();
 </script>
 </body>
 </html>
