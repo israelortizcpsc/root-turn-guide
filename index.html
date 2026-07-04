@@ -3,191 +3,187 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#14161a">
+<meta name="theme-color" content="#f4efe6">
 <title>Root — Turn Guide</title>
 <style>
   :root {
-    --bg: #14161a;
-    --surface: #1e2127;
-    --surface-2: #262a32;
-    --line: #333844;
-    --text: #eef1f6;
-    --muted: #99a1b0;
-    --accent: #6c7cff;
-    --warn: #e8b93a;
-    --danger: #d9534f;
-    --ok: #3aa655;
-    --fox: #e07b3c;
-    --rabbit: #e5c037;
-    --mouse: #c0453c;
-    --bird: #4a83c4;
-    --radius: 14px;
-    --f-marquise: #e8833a;
-    --f-eyrie: #4a83c4;
-    --f-woodland: #3aa655;
-    --f-vagabond: #98a0ad;
+    --bg: #f4efe6;
+    --surface: #fbf7ef;
+    --surface-2: #ece4d6;
+    --ink: #2c2823;
+    --muted: #8c8375;
+    --line: #e5ddce;
+    --warn: #a9781c;
+    --danger: #b23b2e;
+    --ok: #3f7d4e;
+    --fox: #c1601d;
+    --rabbit: #c1972b;
+    --mouse: #b2402f;
+    --bird: #336d99;
+    --f-marquise: #c1601d;
+    --f-eyrie: #336d99;
+    --f-woodland: #3f7d4e;
+    --f-vagabond: #6f6862;
+    --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; padding: 0; }
   body {
     background: var(--bg);
-    color: var(--text);
+    color: var(--ink);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    line-height: 1.4;
+    line-height: 1.45;
     -webkit-font-smoothing: antialiased;
     padding-bottom: env(safe-area-inset-bottom);
   }
-  .wrap { max-width: 640px; margin: 0 auto; padding: 0 14px; }
-  h1, h2, h3 { margin: 0; font-weight: 650; letter-spacing: -0.01em; }
-  button { font-family: inherit; cursor: pointer; border: none; }
+  .wrap { max-width: 600px; margin: 0 auto; padding: 0 20px; }
+  h1, h2, h3 { margin: 0; font-weight: 600; }
+  button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
   .hidden { display: none !important; }
+  .caps { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  .mono { font-family: var(--serif); font-weight: 600; color: #fff; display: flex; align-items: center; justify-content: center; }
 
   /* ---------- Setup ---------- */
-  .setup { padding: 28px 0 40px; }
-  .brand { text-align: center; margin-bottom: 22px; }
-  .brand .leaf { font-size: 34px; }
-  .brand h1 { font-size: 26px; margin-top: 4px; }
-  .brand p { color: var(--muted); font-size: 13.5px; margin: 6px 0 0; }
+  .setup { padding: 42px 0 60px; }
+  .brand { text-align: center; margin-bottom: 36px; }
+  .brand svg { width: 30px; height: 30px; color: var(--f-woodland); }
+  .brand h1 { font-family: var(--serif); font-size: 30px; font-weight: 600; margin-top: 10px; letter-spacing: -0.01em; }
+  .brand p { color: var(--muted); font-size: 14px; margin: 12px 0 0; line-height: 1.5; }
 
-  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; margin-bottom: 14px; }
-  .card > .lbl { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 10px; }
+  .section { margin-bottom: 32px; }
+  .section > .caps { display: block; margin-bottom: 14px; }
 
-  .seg { display: flex; gap: 8px; }
-  .seg button {
-    flex: 1; padding: 12px 0; border-radius: 10px; background: var(--surface-2);
-    color: var(--text); font-size: 16px; font-weight: 600; border: 1px solid transparent;
-  }
-  .seg button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .seg { display: flex; border: 1px solid var(--line); border-radius: 11px; overflow: hidden; }
+  .seg button { flex: 1; padding: 13px 0; font-size: 16px; font-weight: 600; color: var(--muted); background: var(--surface); }
+  .seg button + button { border-left: 1px solid var(--line); }
+  .seg button.on { background: var(--ink); color: var(--bg); }
 
-  .prow { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
-  .prow:last-child { margin-bottom: 0; }
-  .pnum { width: 26px; height: 26px; border-radius: 50%; background: var(--surface-2); color: var(--muted);
-          display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex: 0 0 auto; }
-  .pname { flex: 1; min-width: 0; background: var(--surface-2); border: 1px solid var(--line); border-radius: 9px;
-           color: var(--text); padding: 10px 11px; font-size: 15px; }
+  .prow { display: flex; align-items: center; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .prow:last-child { border-bottom: none; }
+  .pnum { font-family: var(--serif); font-size: 15px; color: var(--muted); width: 16px; text-align: center; flex: 0 0 auto; }
+  .pname { flex: 1; min-width: 0; background: transparent; border: none; border-bottom: 1px solid transparent;
+           color: var(--ink); padding: 8px 2px; font-size: 16px; }
+  .pname:focus { outline: none; border-bottom-color: var(--line); }
   .pname::placeholder { color: var(--muted); }
-  .fsel { flex: 0 0 auto; background: var(--surface-2); border: 1px solid var(--line); border-radius: 9px;
-          color: var(--text); padding: 10px 8px; font-size: 14px; max-width: 42vw; }
-  .ord { display: flex; flex-direction: column; gap: 2px; flex: 0 0 auto; }
-  .ord button { width: 26px; height: 20px; background: var(--surface-2); border-radius: 6px; color: var(--muted); font-size: 11px; line-height: 1; }
+  .fsel { flex: 0 0 auto; background: var(--surface-2); border: none; border-radius: 8px;
+          color: var(--ink); padding: 9px 10px; font-size: 14px; max-width: 40vw; font-weight: 600; }
+  .ord { display: flex; gap: 2px; flex: 0 0 auto; }
+  .ord button { width: 28px; height: 28px; border-radius: 7px; color: var(--muted); font-size: 11px; line-height: 1; }
+  .ord button:active { background: var(--surface-2); }
 
-  .primary { width: 100%; padding: 15px; border-radius: 12px; background: var(--accent); color: #fff;
-             font-size: 17px; font-weight: 700; margin-top: 6px; }
-  .primary:disabled { opacity: 0.4; }
-  .ghost { background: transparent; color: var(--muted); font-size: 13px; padding: 10px; width: 100%; }
-  .warn-txt { color: var(--warn); font-size: 12.5px; margin-top: 8px; text-align: center; }
+  .primary { width: 100%; padding: 16px; border-radius: 12px; background: var(--ink); color: var(--bg);
+             font-size: 16px; font-weight: 600; letter-spacing: 0.01em; }
+  .primary:disabled { opacity: 0.35; }
+  .ghost { width: 100%; padding: 14px; color: var(--muted); font-size: 14px; }
+  .warn-txt { color: var(--danger); font-size: 13px; margin-top: 12px; text-align: center; }
 
   /* ---------- Game header ---------- */
-  header.hdr { position: sticky; top: 0; z-index: 20; background: rgba(20,22,26,0.92);
-               backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); padding-top: env(safe-area-inset-top); }
-  .hdr-in { padding: 10px 14px 12px; max-width: 640px; margin: 0 auto; }
-  .hdr-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
-  .round-pill { font-size: 12px; color: var(--muted); font-weight: 600; }
-  .iconbtn { background: var(--surface-2); border-radius: 8px; color: var(--muted); padding: 6px 10px; font-size: 13px; }
+  header.hdr { position: sticky; top: 0; z-index: 20; background: var(--bg);
+               border-bottom: 1px solid var(--line); padding-top: env(safe-area-inset-top); }
+  .hdr-in { padding: 14px 20px; max-width: 600px; margin: 0 auto; }
+  .hdr-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+  .round-pill { font-family: var(--serif); font-size: 15px; color: var(--ink); }
+  .iconbtn { color: var(--muted); font-size: 13px; padding: 4px 2px; }
 
-  .scoreboard { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+  .scoreboard { display: flex; gap: 20px; overflow-x: auto; scrollbar-width: none; }
   .scoreboard::-webkit-scrollbar { display: none; }
-  .sb { flex: 0 0 auto; background: var(--surface); border: 1px solid var(--line); border-radius: 11px;
-        padding: 7px 9px; min-width: 92px; }
-  .sb.active { border-color: var(--fc); box-shadow: inset 0 0 0 1px var(--fc); }
-  .sb .fname { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-               display: flex; align-items: center; gap: 5px; }
-  .fdot { width: 8px; height: 8px; border-radius: 50%; background: var(--fc); flex: 0 0 auto; }
-  .sb .vprow { display: flex; align-items: center; justify-content: space-between; margin-top: 3px; }
-  .sb .vp { font-size: 20px; font-weight: 750; }
-  .vpbtns button { width: 22px; height: 22px; border-radius: 6px; background: var(--surface-2); color: var(--text);
-                   font-size: 15px; line-height: 1; margin-left: 3px; }
+  .sb { flex: 0 0 auto; }
+  .sb .fname { display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--muted); white-space: nowrap; }
+  .sb .smono { width: 16px; height: 16px; border-radius: 5px; font-size: 10px; flex: 0 0 auto; }
+  .sb.active .fname { color: var(--ink); font-weight: 600; }
+  .sb .vprow { display: flex; align-items: center; gap: 8px; margin-top: 5px; }
+  .sb .vp { font-family: var(--serif); font-size: 22px; font-weight: 600; line-height: 1; min-width: 16px; }
+  .sb.active .vp { color: var(--fc); }
+  .vpbtns button { width: 24px; height: 24px; border-radius: 6px; color: var(--muted); font-size: 16px; line-height: 1; }
+  .vpbtns button:active { background: var(--surface-2); }
 
   /* ---------- Turn body ---------- */
-  main { padding: 16px 0 120px; }
-  .now { display: flex; align-items: center; gap: 11px; margin-bottom: 14px; }
-  .now .badge { width: 42px; height: 42px; border-radius: 12px; background: var(--fc); color: #fff;
-                display: flex; align-items: center; justify-content: center; font-size: 22px; flex: 0 0 auto; }
-  .now h2 { font-size: 20px; }
-  .now .sub { font-size: 12.5px; color: var(--muted); }
+  main { padding: 22px 0 130px; }
+  .now { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; }
+  .now .badge { width: 46px; height: 46px; border-radius: 13px; background: var(--fc); font-size: 20px; flex: 0 0 auto; }
+  .now h2 { font-family: var(--serif); font-size: 24px; font-weight: 600; letter-spacing: -0.01em; }
+  .now .sub { font-size: 12px; color: var(--muted); margin-top: 2px; letter-spacing: 0.02em; }
 
-  .phases { display: flex; gap: 6px; margin-bottom: 16px; }
-  .phases button { flex: 1; padding: 11px 4px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line);
-                   color: var(--muted); font-size: 13.5px; font-weight: 650; }
-  .phases button.on { background: var(--fc); border-color: var(--fc); color: #fff; }
-  .phase-note { font-size: 13px; color: var(--muted); background: var(--surface); border: 1px dashed var(--line);
-                border-radius: 10px; padding: 9px 12px; margin-bottom: 14px; }
+  .phases { display: flex; gap: 26px; border-bottom: 1px solid var(--line); }
+  .phases button { padding: 0 0 12px; font-size: 15px; font-weight: 600; color: var(--muted); position: relative; margin-bottom: -1px; }
+  .phases button.on { color: var(--fc); }
+  .phases button.on::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--fc); border-radius: 2px; }
+  .phase-note { font-family: var(--serif); font-style: italic; font-size: 15px; color: var(--muted); margin: 18px 0 6px; line-height: 1.5; }
 
-  .step { display: flex; gap: 11px; padding: 13px 14px; background: var(--surface); border: 1px solid var(--line);
-          border-radius: 12px; margin-bottom: 9px; align-items: flex-start; transition: opacity .15s; }
-  .step.done { opacity: 0.5; }
-  .chk { width: 22px; height: 22px; border-radius: 7px; border: 2px solid var(--line); flex: 0 0 auto; margin-top: 1px;
-         display: flex; align-items: center; justify-content: center; color: #fff; font-size: 13px; }
+  .step { display: flex; gap: 14px; padding: 15px 0; border-bottom: 1px solid var(--line); align-items: flex-start; cursor: pointer; }
+  .step:last-child { border-bottom: none; }
+  .chk { width: 20px; height: 20px; border-radius: 6px; border: 1.5px solid var(--line); flex: 0 0 auto; margin-top: 2px;
+         display: flex; align-items: center; justify-content: center; color: #fff; font-size: 12px; }
   .step.done .chk { background: var(--fc); border-color: var(--fc); }
   .step .body { flex: 1; min-width: 0; }
-  .step .t { font-size: 15px; font-weight: 600; }
-  .step .n { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
-  .step .n.warn { color: var(--warn); }
-  .actname { font-weight: 700; }
+  .step .t { font-size: 16px; font-weight: 600; color: var(--ink); }
+  .step.done .t { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--line); }
+  .step .n { font-size: 13.5px; color: var(--muted); margin-top: 4px; line-height: 1.45; }
+  .step .n.warn { color: var(--warn); font-weight: 500; }
+  .actname { font-weight: 600; }
 
-  .reminder { border-left: 3px solid var(--warn); background: var(--surface); border-radius: 8px; padding: 10px 12px;
-              margin-top: 16px; font-size: 12.5px; color: var(--muted); }
-  .reminder b { color: var(--warn); }
+  .reminder { margin-top: 26px; padding: 14px 16px; background: var(--surface); border: 1px solid var(--line);
+              border-radius: 10px; font-size: 13px; color: var(--muted); line-height: 1.5; }
+  .reminder b { color: var(--ink); font-weight: 600; }
 
   /* ---------- Eyrie Decree ---------- */
-  .decree { margin-bottom: 16px; }
-  .decree h3 { font-size: 14px; margin-bottom: 10px; display: flex; align-items: center; gap: 7px; }
-  .leaderbar { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
-  .leaderbar button { flex: 1 1 22%; padding: 9px 4px; border-radius: 9px; background: var(--surface-2);
-                      border: 1px solid var(--line); color: var(--muted); font-size: 12.5px; font-weight: 600; }
-  .leaderbar button.on { background: var(--bird); border-color: var(--bird); color: #fff; }
-  .leader-ability { font-size: 12.5px; color: var(--muted); background: var(--surface); border: 1px solid var(--line);
-                    border-radius: 9px; padding: 9px 11px; margin-bottom: 12px; }
-  .leader-ability b { color: var(--text); }
+  .decree { margin: 6px 0 22px; }
+  .decree h3 { font-family: var(--serif); font-size: 18px; font-weight: 600; margin-bottom: 14px; }
+  .leaderbar { display: flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; margin-bottom: 14px; }
+  .leaderbar button { flex: 1; padding: 11px 2px; font-size: 12.5px; font-weight: 600; color: var(--muted); background: var(--surface); }
+  .leaderbar button + button { border-left: 1px solid var(--line); }
+  .leaderbar button.on { background: var(--bird); color: #fff; }
+  .leader-ability { font-size: 13px; color: var(--muted); line-height: 1.5; margin-bottom: 16px; padding-left: 12px; border-left: 2px solid var(--bird); }
+  .leader-ability b { color: var(--ink); }
 
-  .cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 12px; }
-  .col { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 8px 6px; min-height: 92px; }
-  .col.sel { border-color: var(--bird); box-shadow: inset 0 0 0 1px var(--bird); }
-  .col h4 { font-size: 11px; text-align: center; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em;
-            margin-bottom: 7px; font-weight: 700; }
+  .cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 16px; }
+  .col { background: var(--surface); border: 1px solid var(--line); border-radius: 9px; padding: 9px 5px; min-height: 88px; }
+  .col.sel { border-color: var(--bird); background: #fff; }
+  .col h4 { font-size: 10px; text-align: center; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em;
+            margin-bottom: 8px; font-weight: 700; }
   .col .cards { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; }
-  .cchip { width: 24px; height: 30px; border-radius: 5px; display: flex; align-items: center; justify-content: center;
-           font-size: 11px; font-weight: 800; color: #fff; position: relative; }
+  .cchip { width: 23px; height: 29px; border-radius: 5px; display: flex; align-items: center; justify-content: center;
+           font-size: 11px; font-weight: 700; color: #fff; position: relative; }
   .cchip.viz::after { content: "★"; position: absolute; top: -5px; right: -3px; font-size: 9px; color: var(--warn); }
   .cchip.rm { cursor: pointer; }
   .suit-fox { background: var(--fox); } .suit-rabbit { background: var(--rabbit); color: #3a2f00; }
   .suit-mouse { background: var(--mouse); } .suit-bird { background: var(--bird); }
 
   .addrow { margin-bottom: 8px; }
-  .addrow .mini { font-size: 11.5px; color: var(--muted); margin-bottom: 6px; }
-  .suitbtns { display: flex; gap: 6px; }
-  .suitbtns button { flex: 1; padding: 11px 0; border-radius: 9px; color: #fff; font-size: 13px; font-weight: 700; border: none; }
+  .addrow .mini { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+  .addrow .mini b { color: var(--ink); }
+  .suitbtns { display: flex; gap: 8px; }
+  .suitbtns button { flex: 1; padding: 11px 0; border-radius: 8px; color: #fff; font-size: 13px; font-weight: 600; }
   .suitbtns button.rabbit { color: #3a2f00; }
-  .suitbtns button:disabled { opacity: 0.35; }
-  .decree-actions { display: flex; gap: 8px; margin-top: 4px; }
-  .decree-actions button { flex: 1; padding: 11px; border-radius: 9px; font-size: 13.5px; font-weight: 650; }
-  .btn-turmoil { background: rgba(217,83,79,0.15); color: var(--danger); border: 1px solid var(--danger); }
-  .btn-clearturn { background: var(--surface-2); color: var(--muted); }
+  .suitbtns button:disabled { opacity: 0.3; }
+  .decree-actions { display: flex; gap: 8px; margin-top: 12px; }
+  .decree-actions button { flex: 1; padding: 12px; border-radius: 9px; font-size: 13.5px; font-weight: 600; }
+  .btn-turmoil { background: transparent; color: var(--danger); border: 1px solid var(--danger); }
 
   /* ---------- Bottom bar ---------- */
-  .bottombar { position: fixed; bottom: 0; left: 0; right: 0; z-index: 30; background: rgba(20,22,26,0.94);
-               backdrop-filter: blur(12px); border-top: 1px solid var(--line);
-               padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); }
-  .bottombar-in { max-width: 640px; margin: 0 auto; display: flex; gap: 10px; }
-  .next { flex: 1; padding: 15px; border-radius: 12px; background: var(--fc); color: #fff; font-size: 16px; font-weight: 700; }
-  .phase-nav { flex: 0 0 auto; padding: 15px 16px; border-radius: 12px; background: var(--surface-2); color: var(--text); font-size: 15px; }
+  .bottombar { position: fixed; bottom: 0; left: 0; right: 0; z-index: 30; background: var(--bg); border-top: 1px solid var(--line);
+               padding: 12px 20px calc(12px + env(safe-area-inset-bottom)); }
+  .bottombar-in { max-width: 600px; margin: 0 auto; display: flex; gap: 10px; }
+  .next { flex: 1; padding: 16px; border-radius: 12px; background: var(--fc); color: #fff; font-size: 16px; font-weight: 600; }
+  .phase-nav { flex: 0 0 auto; padding: 16px 20px; border-radius: 12px; border: 1px solid var(--line); color: var(--muted); font-size: 16px; }
 
   /* ---------- Modal ---------- */
-  .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 50; display: flex; align-items: center;
-              justify-content: center; padding: 20px; }
-  .modal { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px; max-width: 380px; width: 100%; }
-  .modal h3 { font-size: 18px; margin-bottom: 8px; }
-  .modal p { font-size: 13.5px; color: var(--muted); margin: 0 0 14px; }
-  .modal ol { font-size: 13px; color: var(--text); margin: 0 0 16px; padding-left: 20px; }
-  .modal ol li { margin-bottom: 6px; }
-  .modal .row { display: flex; gap: 8px; }
-  .modal .row button { flex: 1; padding: 12px; border-radius: 10px; font-size: 14px; font-weight: 650; }
+  .modal-bg { position: fixed; inset: 0; background: rgba(44,40,35,0.35); backdrop-filter: blur(2px); z-index: 50;
+              display: flex; align-items: center; justify-content: center; padding: 24px; }
+  .modal { background: var(--surface); border-radius: 16px; padding: 24px; max-width: 380px; width: 100%;
+           box-shadow: 0 12px 40px rgba(44,40,35,0.18); }
+  .modal h3 { font-family: var(--serif); font-size: 20px; font-weight: 600; margin-bottom: 10px; }
+  .modal p { font-size: 14px; color: var(--muted); margin: 0 0 16px; line-height: 1.5; }
+  .modal ol { font-size: 13.5px; color: var(--ink); margin: 0 0 18px; padding-left: 20px; line-height: 1.5; }
+  .modal ol li { margin-bottom: 8px; }
+  .modal .mini { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+  .modal .row { display: flex; gap: 10px; }
+  .modal .row button { flex: 1; padding: 13px; border-radius: 10px; font-size: 14px; font-weight: 600; }
   .btn-cancel { background: var(--surface-2); color: var(--muted); }
   .btn-confirm { background: var(--danger); color: #fff; }
-  .btn-primary2 { background: var(--accent); color: #fff; }
-  .leaderpick { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
-  .leaderpick button { padding: 12px 8px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--line);
-                       color: var(--text); font-size: 13px; font-weight: 650; }
+  .btn-primary2 { background: var(--ink); color: var(--bg); }
+  .leaderpick { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px; }
+  .leaderpick button { padding: 13px 8px; border-radius: 10px; background: var(--surface-2); color: var(--ink); font-size: 13.5px; font-weight: 600; }
   .leaderpick button:disabled { opacity: 0.35; text-decoration: line-through; }
 </style>
 </head>
@@ -196,13 +192,18 @@
 <!-- ============ SETUP ============ -->
 <div id="setup" class="wrap setup">
   <div class="brand">
-    <div class="leaf">🌿</div>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 22V5"/>
+      <path d="M12 12c-3 0-5-1.6-5.8-4.6C9.4 7 12 8.4 12 12z"/>
+      <path d="M12 8.5c.5-2.6 2.4-4.2 5.4-4.5C17 6.6 15 8.5 12 8.5z"/>
+      <path d="M12 16c-2.6 0-4.4-1.4-5.2-4C9.6 11.6 12 12.8 12 16z"/>
+    </svg>
     <h1>Root — Turn Guide</h1>
     <p>Walks you through your own turn, phase by phase.<br>It guides you — it doesn't police the table.</p>
   </div>
 
-  <div class="card">
-    <div class="lbl">Players</div>
+  <div class="section">
+    <span class="caps">Players</span>
     <div class="seg" id="countSeg">
       <button data-n="2">2</button>
       <button data-n="3">3</button>
@@ -210,8 +211,8 @@
     </div>
   </div>
 
-  <div class="card">
-    <div class="lbl">Who's who &nbsp;·&nbsp; order = turn order</div>
+  <div class="section">
+    <span class="caps">Who's who &nbsp;·&nbsp; order = turn order</span>
     <div id="playerRows"></div>
     <div class="warn-txt hidden" id="dupWarn">Each faction can only be played once.</div>
   </div>
@@ -234,7 +235,7 @@
 
   <main class="wrap">
     <div class="now">
-      <div class="badge" id="nowBadge">🐱</div>
+      <div class="badge mono" id="nowBadge">M</div>
       <div>
         <h2 id="nowName">Marquise de Cat</h2>
         <div class="sub" id="nowSub">Your turn</div>
@@ -269,7 +270,7 @@ const SUIT_ABBR = { fox:"F", rabbit:"R", mouse:"M", bird:"B" };
 
 const FACTIONS = {
   marquise: {
-    name: "Marquise de Cat", short: "Marquise", icon: "🐱", cssVar: "--f-marquise",
+    name: "Marquise de Cat", short: "Marquise", letter: "M", cssVar: "--f-marquise",
     phases: {
       birdsong: {
         note: "Wood fuels your Build actions this turn.",
@@ -300,7 +301,7 @@ const FACTIONS = {
   },
 
   eyrie: {
-    name: "Eyrie Dynasties", short: "Eyrie", icon: "🦅", cssVar: "--f-eyrie", decree: true,
+    name: "Eyrie Dynasties", short: "Eyrie", letter: "E", cssVar: "--f-eyrie", decree: true,
     phases: {
       birdsong: {
         note: "Build your Decree, then you'll be bound to resolve every card in Daylight.",
@@ -329,7 +330,7 @@ const FACTIONS = {
   },
 
   woodland: {
-    name: "Woodland Alliance", short: "Woodland", icon: "🐭", cssVar: "--f-woodland",
+    name: "Woodland Alliance", short: "Woodland", letter: "W", cssVar: "--f-woodland",
     phases: {
       birdsong: {
         note: "Take these in any order and any number of times.",
@@ -361,7 +362,7 @@ const FACTIONS = {
   },
 
   vagabond: {
-    name: "Vagabond", short: "Vagabond", icon: "🎒", cssVar: "--f-vagabond",
+    name: "Vagabond", short: "Vagabond", letter: "V", cssVar: "--f-vagabond",
     phases: {
       birdsong: {
         note: "",
@@ -457,7 +458,7 @@ function renderPlayerRows(){
     row.className = "prow";
     const opts = Object.keys(FACTIONS).map(k=>{
       const sel = p.faction===k ? "selected":"";
-      return `<option value="${k}" ${sel}>${FACTIONS[k].icon} ${FACTIONS[k].short}</option>`;
+      return `<option value="${k}" ${sel}>${FACTIONS[k].short}</option>`;
     }).join("");
     row.innerHTML = `
       <div class="pnum">${i+1}</div>
@@ -589,7 +590,7 @@ function render(){
   document.documentElement.style.setProperty("--fc", fc);
 
   document.getElementById("roundPill").textContent = "Round " + state.round;
-  document.getElementById("nowBadge").textContent = f.icon;
+  document.getElementById("nowBadge").textContent = f.letter;
   document.getElementById("nowName").textContent = p.name;
   document.getElementById("nowSub").textContent = f.name + " · your turn";
 
@@ -616,7 +617,7 @@ function renderScoreboard(){
     el.className = "sb" + (idx===state.turnIndex ? " active":"");
     el.style.setProperty("--fc", cssColor(f.cssVar));
     el.innerHTML = `
-      <div class="fname"><span class="fdot"></span>${p.name}</div>
+      <div class="fname"><span class="smono mono" style="background:${cssColor(f.cssVar)}">${f.letter}</span>${p.name}</div>
       <div class="vprow">
         <span class="vp">${p.vp}</span>
         <span class="vpbtns"><button data-dec="${idx}">−</button><button data-inc="${idx}">+</button></span>
@@ -653,7 +654,7 @@ function renderPhaseBody(){
     const el = document.createElement("div");
     el.className = "step" + (done?" done":"");
     const warnCls = s.warn ? "warn" : "";
-    const noteHtml = s.warn ? `<div class="n warn">⚠ ${s.warn}</div>` : (s.n ? `<div class="n">${s.n}</div>` : "");
+    const noteHtml = s.warn ? `<div class="n warn">${s.warn}</div>` : (s.n ? `<div class="n">${s.n}</div>` : "");
     el.innerHTML = `
       <div class="chk">${done?"✓":""}</div>
       <div class="body">
@@ -691,7 +692,7 @@ function renderDecree(p){
   wrap.className = "decree";
 
   // Leader selection (must pick before decree is meaningful)
-  wrap.innerHTML = `<h3>👑 The Decree</h3>`;
+  wrap.innerHTML = `<h3>The Decree</h3>`;
 
   const lb = document.createElement("div");
   lb.className = "leaderbar";
@@ -814,7 +815,7 @@ function renderDecreeResolve(p){
   actions.className = "decree-actions";
   const birds = E.decree.filter(d=>d.suit==="bird").length;
   actions.innerHTML = `
-    <button class="btn-turmoil">⚠ Turmoil (−${birds} VP)</button>`;
+    <button class="btn-turmoil">Turmoil · −${birds} VP</button>`;
   actions.querySelector(".btn-turmoil").onclick = ()=> openTurmoil(p);
   box.appendChild(actions);
   return box;
@@ -865,7 +866,7 @@ function openTurmoil(p){
   const pickList = (resetNeeded ? Object.keys(EYRIE_LEADERS).filter(k=>k!==E.leader) : avail);
 
   modal(`
-    <h3>⚠ Turmoil</h3>
+    <h3>Turmoil</h3>
     <p>You couldn't resolve the Decree. Walk the steps:</p>
     <ol>
       <li><b>Humiliate</b> — lose <b>${birds} VP</b> (1 per bird card, viziers included).</li>
