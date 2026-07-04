@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#14161a">
+<title>Root — Turn Guide</title>
+<style>
+  :root {
+    --bg: #14161a;
+    --surface: #1e2127;
+    --surface-2: #262a32;
+    --line: #333844;
+    --text: #eef1f6;
+    --muted: #99a1b0;
+    --accent: #6c7cff;
+    --warn: #e8b93a;
+    --danger: #d9534f;
+    --ok: #3aa655;
+    --fox: #e07b3c;
+    --rabbit: #e5c037;
+    --mouse: #c0453c;
+    --bird: #4a83c4;
+    --radius: 14px;
+    --f-marquise: #e8833a;
+    --f-eyrie: #4a83c4;
+    --f-woodland: #3aa655;
+    --f-vagabond: #98a0ad;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.4;
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 0 14px; }
+  h1, h2, h3 { margin: 0; font-weight: 650; letter-spacing: -0.01em; }
+  button { font-family: inherit; cursor: pointer; border: none; }
+  .hidden { display: none !important; }
+
+  /* ---------- Setup ---------- */
+  .setup { padding: 28px 0 40px; }
+  .brand { text-align: center; margin-bottom: 22px; }
+  .brand .leaf { font-size: 34px; }
+  .brand h1 { font-size: 26px; margin-top: 4px; }
+  .brand p { color: var(--muted); font-size: 13.5px; margin: 6px 0 0; }
+
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; margin-bottom: 14px; }
+  .card > .lbl { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 10px; }
+
+  .seg { display: flex; gap: 8px; }
+  .seg button {
+    flex: 1; padding: 12px 0; border-radius: 10px; background: var(--surface-2);
+    color: var(--text); font-size: 16px; font-weight: 600; border: 1px solid transparent;
+  }
+  .seg button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  .prow { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .prow:last-child { margin-bottom: 0; }
+  .pnum { width: 26px; height: 26px; border-radius: 50%; background: var(--surface-2); color: var(--muted);
+          display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex: 0 0 auto; }
+  .pname { flex: 1; min-width: 0; background: var(--surface-2); border: 1px solid var(--line); border-radius: 9px;
+           color: var(--text); padding: 10px 11px; font-size: 15px; }
+  .pname::placeholder { color: var(--muted); }
+  .fsel { flex: 0 0 auto; background: var(--surface-2); border: 1px solid var(--line); border-radius: 9px;
+          color: var(--text); padding: 10px 8px; font-size: 14px; max-width: 42vw; }
+  .ord { display: flex; flex-direction: column; gap: 2px; flex: 0 0 auto; }
+  .ord button { width: 26px; height: 20px; background: var(--surface-2); border-radius: 6px; color: var(--muted); font-size: 11px; line-height: 1; }
+
+  .primary { width: 100%; padding: 15px; border-radius: 12px; background: var(--accent); color: #fff;
+             font-size: 17px; font-weight: 700; margin-top: 6px; }
+  .primary:disabled { opacity: 0.4; }
+  .ghost { background: transparent; color: var(--muted); font-size: 13px; padding: 10px; width: 100%; }
+  .warn-txt { color: var(--warn); font-size: 12.5px; margin-top: 8px; text-align: center; }
+
+  /* ---------- Game header ---------- */
+  header.hdr { position: sticky; top: 0; z-index: 20; background: rgba(20,22,26,0.92);
+               backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); padding-top: env(safe-area-inset-top); }
+  .hdr-in { padding: 10px 14px 12px; max-width: 640px; margin: 0 auto; }
+  .hdr-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .round-pill { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .iconbtn { background: var(--surface-2); border-radius: 8px; color: var(--muted); padding: 6px 10px; font-size: 13px; }
+
+  .scoreboard { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+  .scoreboard::-webkit-scrollbar { display: none; }
+  .sb { flex: 0 0 auto; background: var(--surface); border: 1px solid var(--line); border-radius: 11px;
+        padding: 7px 9px; min-width: 92px; }
+  .sb.active { border-color: var(--fc); box-shadow: inset 0 0 0 1px var(--fc); }
+  .sb .fname { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+               display: flex; align-items: center; gap: 5px; }
+  .fdot { width: 8px; height: 8px; border-radius: 50%; background: var(--fc); flex: 0 0 auto; }
+  .sb .vprow { display: flex; align-items: center; justify-content: space-between; margin-top: 3px; }
+  .sb .vp { font-size: 20px; font-weight: 750; }
+  .vpbtns button { width: 22px; height: 22px; border-radius: 6px; background: var(--surface-2); color: var(--text);
+                   font-size: 15px; line-height: 1; margin-left: 3px; }
+
+  /* ---------- Turn body ---------- */
+  main { padding: 16px 0 120px; }
+  .now { display: flex; align-items: center; gap: 11px; margin-bottom: 14px; }
+  .now .badge { width: 42px; height: 42px; border-radius: 12px; background: var(--fc); color: #fff;
+                display: flex; align-items: center; justify-content: center; font-size: 22px; flex: 0 0 auto; }
+  .now h2 { font-size: 20px; }
+  .now .sub { font-size: 12.5px; color: var(--muted); }
+
+  .phases { display: flex; gap: 6px; margin-bottom: 16px; }
+  .phases button { flex: 1; padding: 11px 4px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line);
+                   color: var(--muted); font-size: 13.5px; font-weight: 650; }
+  .phases button.on { background: var(--fc); border-color: var(--fc); color: #fff; }
+  .phase-note { font-size: 13px; color: var(--muted); background: var(--surface); border: 1px dashed var(--line);
+                border-radius: 10px; padding: 9px 12px; margin-bottom: 14px; }
+
+  .step { display: flex; gap: 11px; padding: 13px 14px; background: var(--surface); border: 1px solid var(--line);
+          border-radius: 12px; margin-bottom: 9px; align-items: flex-start; transition: opacity .15s; }
+  .step.done { opacity: 0.5; }
+  .chk { width: 22px; height: 22px; border-radius: 7px; border: 2px solid var(--line); flex: 0 0 auto; margin-top: 1px;
+         display: flex; align-items: center; justify-content: center; color: #fff; font-size: 13px; }
+  .step.done .chk { background: var(--fc); border-color: var(--fc); }
+  .step .body { flex: 1; min-width: 0; }
+  .step .t { font-size: 15px; font-weight: 600; }
+  .step .n { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+  .step .n.warn { color: var(--warn); }
+  .actname { font-weight: 700; }
+
+  .reminder { border-left: 3px solid var(--warn); background: var(--surface); border-radius: 8px; padding: 10px 12px;
+              margin-top: 16px; font-size: 12.5px; color: var(--muted); }
+  .reminder b { color: var(--warn); }
+
+  /* ---------- Eyrie Decree ---------- */
+  .decree { margin-bottom: 16px; }
+  .decree h3 { font-size: 14px; margin-bottom: 10px; display: flex; align-items: center; gap: 7px; }
+  .leaderbar { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
+  .leaderbar button { flex: 1 1 22%; padding: 9px 4px; border-radius: 9px; background: var(--surface-2);
+                      border: 1px solid var(--line); color: var(--muted); font-size: 12.5px; font-weight: 600; }
+  .leaderbar button.on { background: var(--bird); border-color: var(--bird); color: #fff; }
+  .leader-ability { font-size: 12.5px; color: var(--muted); background: var(--surface); border: 1px solid var(--line);
+                    border-radius: 9px; padding: 9px 11px; margin-bottom: 12px; }
+  .leader-ability b { color: var(--text); }
+
+  .cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 12px; }
+  .col { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 8px 6px; min-height: 92px; }
+  .col.sel { border-color: var(--bird); box-shadow: inset 0 0 0 1px var(--bird); }
+  .col h4 { font-size: 11px; text-align: center; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em;
+            margin-bottom: 7px; font-weight: 700; }
+  .col .cards { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; }
+  .cchip { width: 24px; height: 30px; border-radius: 5px; display: flex; align-items: center; justify-content: center;
+           font-size: 11px; font-weight: 800; color: #fff; position: relative; }
+  .cchip.viz::after { content: "★"; position: absolute; top: -5px; right: -3px; font-size: 9px; color: var(--warn); }
+  .cchip.rm { cursor: pointer; }
+  .suit-fox { background: var(--fox); } .suit-rabbit { background: var(--rabbit); color: #3a2f00; }
+  .suit-mouse { background: var(--mouse); } .suit-bird { background: var(--bird); }
+
+  .addrow { margin-bottom: 8px; }
+  .addrow .mini { font-size: 11.5px; color: var(--muted); margin-bottom: 6px; }
+  .suitbtns { display: flex; gap: 6px; }
+  .suitbtns button { flex: 1; padding: 11px 0; border-radius: 9px; color: #fff; font-size: 13px; font-weight: 700; border: none; }
+  .suitbtns button.rabbit { color: #3a2f00; }
+  .suitbtns button:disabled { opacity: 0.35; }
+  .decree-actions { display: flex; gap: 8px; margin-top: 4px; }
+  .decree-actions button { flex: 1; padding: 11px; border-radius: 9px; font-size: 13.5px; font-weight: 650; }
+  .btn-turmoil { background: rgba(217,83,79,0.15); color: var(--danger); border: 1px solid var(--danger); }
+  .btn-clearturn { background: var(--surface-2); color: var(--muted); }
+
+  /* ---------- Bottom bar ---------- */
+  .bottombar { position: fixed; bottom: 0; left: 0; right: 0; z-index: 30; background: rgba(20,22,26,0.94);
+               backdrop-filter: blur(12px); border-top: 1px solid var(--line);
+               padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); }
+  .bottombar-in { max-width: 640px; margin: 0 auto; display: flex; gap: 10px; }
+  .next { flex: 1; padding: 15px; border-radius: 12px; background: var(--fc); color: #fff; font-size: 16px; font-weight: 700; }
+  .phase-nav { flex: 0 0 auto; padding: 15px 16px; border-radius: 12px; background: var(--surface-2); color: var(--text); font-size: 15px; }
+
+  /* ---------- Modal ---------- */
+  .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 50; display: flex; align-items: center;
+              justify-content: center; padding: 20px; }
+  .modal { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px; max-width: 380px; width: 100%; }
+  .modal h3 { font-size: 18px; margin-bottom: 8px; }
+  .modal p { font-size: 13.5px; color: var(--muted); margin: 0 0 14px; }
+  .modal ol { font-size: 13px; color: var(--text); margin: 0 0 16px; padding-left: 20px; }
+  .modal ol li { margin-bottom: 6px; }
+  .modal .row { display: flex; gap: 8px; }
+  .modal .row button { flex: 1; padding: 12px; border-radius: 10px; font-size: 14px; font-weight: 650; }
+  .btn-cancel { background: var(--surface-2); color: var(--muted); }
+  .btn-confirm { background: var(--danger); color: #fff; }
+  .btn-primary2 { background: var(--accent); color: #fff; }
+  .leaderpick { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+  .leaderpick button { padding: 12px 8px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--line);
+                       color: var(--text); font-size: 13px; font-weight: 650; }
+  .leaderpick button:disabled { opacity: 0.35; text-decoration: line-through; }
+</style>
+</head>
+<body>
+
+<!-- ============ SETUP ============ -->
+<div id="setup" class="wrap setup">
+  <div class="brand">
+    <div class="leaf">🌿</div>
+    <h1>Root — Turn Guide</h1>
+    <p>Walks you through your own turn, phase by phase.<br>It guides you — it doesn't police the table.</p>
+  </div>
+
+  <div class="card">
+    <div class="lbl">Players</div>
+    <div class="seg" id="countSeg">
+      <button data-n="2">2</button>
+      <button data-n="3">3</button>
+      <button data-n="4">4</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="lbl">Who's who &nbsp;·&nbsp; order = turn order</div>
+    <div id="playerRows"></div>
+    <div class="warn-txt hidden" id="dupWarn">Each faction can only be played once.</div>
+  </div>
+
+  <button class="primary" id="startBtn" disabled>Start game</button>
+  <button class="ghost hidden" id="resumeBtn">Resume saved game</button>
+</div>
+
+<!-- ============ GAME ============ -->
+<div id="game" class="hidden">
+  <header class="hdr">
+    <div class="hdr-in">
+      <div class="hdr-top">
+        <span class="round-pill" id="roundPill">Round 1</span>
+        <button class="iconbtn" id="menuBtn">Menu</button>
+      </div>
+      <div class="scoreboard" id="scoreboard"></div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="now">
+      <div class="badge" id="nowBadge">🐱</div>
+      <div>
+        <h2 id="nowName">Marquise de Cat</h2>
+        <div class="sub" id="nowSub">Your turn</div>
+      </div>
+    </div>
+
+    <div class="phases" id="phaseTabs">
+      <button data-p="birdsong">Birdsong</button>
+      <button data-p="daylight">Daylight</button>
+      <button data-p="evening">Evening</button>
+    </div>
+
+    <div id="phaseBody"></div>
+  </main>
+
+  <div class="bottombar">
+    <div class="bottombar-in">
+      <button class="phase-nav" id="prevPhase">‹</button>
+      <button class="next" id="nextBtn">End turn ›</button>
+    </div>
+  </div>
+</div>
+
+<div id="modalRoot"></div>
+
+<script>
+"use strict";
+
+/* ===================== FACTION DATA ===================== */
+const SUITS = { fox:"Fox", rabbit:"Rabbit", mouse:"Mouse", bird:"Bird" };
+const SUIT_ABBR = { fox:"F", rabbit:"R", mouse:"M", bird:"B" };
+
+const FACTIONS = {
+  marquise: {
+    name: "Marquise de Cat", short: "Marquise", icon: "🐱", cssVar: "--f-marquise",
+    phases: {
+      birdsong: {
+        note: "Wood fuels your Build actions this turn.",
+        steps: [
+          { t:"Place 1 wood at each of your sawmills.", n:"One token per sawmill on the map." }
+        ]
+      },
+      daylight: {
+        note: "Take up to 3 actions in any order. Crafting via workshops is free and unlimited.",
+        steps: [
+          { t:"Craft", n:"Activate workshops (matching suit) to craft cards from your hand. Doesn't use an action." },
+          { t:"Battle", n:"Initiate a battle in a clearing where you have warriors." },
+          { t:"March", n:"Take up to two moves (this is one action)." },
+          { t:"Recruit", n:"Place 1 warrior at each recruiter.", warn:"Only ONCE per turn." },
+          { t:"Build", n:"Pay wood to build a sawmill, workshop, or recruiter — score the VP shown on the track." },
+          { t:"Overwork", n:"Spend a card matching a sawmill's clearing to add 1 extra wood there." }
+        ]
+      },
+      evening: {
+        note: "",
+        steps: [
+          { t:"Draw cards", n:"Draw 1 card + any bonuses revealed on your building tracks." },
+          { t:"Discard down to 5 cards.", n:"" }
+        ]
+      }
+    },
+    reminder: "<b>Field Hospitals</b> (any time): when your warriors are removed, you may spend a card matching that clearing to move them to the clearing with your Keep."
+  },
+
+  eyrie: {
+    name: "Eyrie Dynasties", short: "Eyrie", icon: "🦅", cssVar: "--f-eyrie", decree: true,
+    phases: {
+      birdsong: {
+        note: "Build your Decree, then you'll be bound to resolve every card in Daylight.",
+        steps: [
+          { t:"Emergency Orders", n:"If you have NO cards in hand, draw one card." },
+          { t:"Add to the Decree", n:"Add 1 or 2 cards to your Decree below — no more than one bird card per turn." },
+          { t:"A New Roost", n:"If you have no roosts on the map: place a roost + 3 warriors in the clearing with the fewest warriors." }
+        ]
+      },
+      daylight: {
+        note: "Resolve the Decree left→right: Recruit, Move, Battle, Build. Can't complete a card? Fall into Turmoil.",
+        steps: [
+          { t:"Craft", n:"Activate roosts (matching suit) to craft. Disdain for Trade: score only 1 VP per item (unless Builder)." }
+        ]
+      },
+      evening: {
+        note: "",
+        steps: [
+          { t:"Score for roosts", n:"Score VP based on how many roosts you have on the map (see your faction board)." },
+          { t:"Draw cards", n:"Draw 1 card + bonuses shown on your roost track." },
+          { t:"Discard down to 5 cards.", n:"" }
+        ]
+      }
+    },
+    reminder: "<b>Turmoil</b>: if you can't fully resolve any Decree card, tap <i>Turmoil</i> below. You'll lose 1 VP per bird card, purge the Decree, and depose your leader."
+  },
+
+  woodland: {
+    name: "Woodland Alliance", short: "Woodland", icon: "🐭", cssVar: "--f-woodland",
+    phases: {
+      birdsong: {
+        note: "Take these in any order and any number of times.",
+        steps: [
+          { t:"Revolt", n:"Spend 2 matching supporters on a sympathetic clearing matching one of your bases. Remove all enemy pieces there, place the base + warriors equal to sympathetic clearings of that suit." },
+          { t:"Spread Sympathy", n:"Place a sympathy token in a clearing adjacent to existing sympathy (any clearing if none yet). Spend supporters shown on the track (matching suit; extra if 3+ enemy warriors). Score the VP shown." }
+        ]
+      },
+      daylight: {
+        note: "",
+        steps: [
+          { t:"Craft", n:"Activate sympathy tokens (matching suit) to craft cards from your hand." },
+          { t:"Mobilize", n:"Add a card from your hand to the Supporters stack." },
+          { t:"Train", n:"Spend a card matching a base's printed suit to place a warrior in the Officers box (it becomes an officer)." }
+        ]
+      },
+      evening: {
+        note: "Military Operations: take 1 action per Officer you have, in any order.",
+        steps: [
+          { t:"Move", n:"Take one move." },
+          { t:"Battle", n:"Initiate a battle." },
+          { t:"Recruit", n:"Place a warrior in any clearing that has one of your bases." },
+          { t:"Organize", n:"Remove 1 Alliance warrior from an unsympathetic clearing, place sympathy there, score the VP shown." },
+          { t:"Draw cards", n:"After operations: draw 1 card + bonuses, then discard down to 5." }
+        ]
+      }
+    },
+    reminder: "<b>Outrage</b> (any time): when an enemy removes your sympathy, or moves/battles into a sympathetic clearing, they must give you a matching card (or draw one at random) — add it to your Supporters."
+  },
+
+  vagabond: {
+    name: "Vagabond", short: "Vagabond", icon: "🎒", cssVar: "--f-vagabond",
+    phases: {
+      birdsong: {
+        note: "",
+        steps: [
+          { t:"Refresh", n:"Flip exhausted items face up according to your Refresh track." },
+          { t:"Slip", n:"You may move into an adjacent clearing OR forest without exhausting any boots." }
+        ]
+      },
+      daylight: {
+        note: "Take actions by exhausting the matching items, in any order and number.",
+        steps: [
+          { t:"Move", n:"Exhaust 1 boot. +1 extra boot if the destination has Hostile warriors." },
+          { t:"Battle", n:"Exhaust swords — max hits equals swords exhausted." },
+          { t:"Explore", n:"Exhaust a torch in a clearing with a ruin to take its item. Score 1 VP." },
+          { t:"Aid", n:"Give a card matching your clearing to another player there; take one of their items; improve your relationship (score VP if it triggers an alliance)." },
+          { t:"Quest", n:"Exhaust the two items shown on a quest card in a matching clearing, then draw 2 cards OR score VP." },
+          { t:"Strike", n:"Exhaust a crossbow to remove 1 enemy warrior (or a building/token if no warriors) in your clearing — no dice." },
+          { t:"Craft", n:"Exhaust hammers to craft a card from your hand." },
+          { t:"Repair", n:"Exhaust a hammer to repair a damaged item." }
+        ]
+      },
+      evening: {
+        note: "",
+        steps: [
+          { t:"Rest", n:"If you ended your turn in a forest, repair all of your damaged items." },
+          { t:"Check your Satchel", n:"If over your item limit, remove the excess." },
+          { t:"Draw cards", n:"Draw 1 card + bonuses (per your crafted items / draw symbols)." }
+        ]
+      }
+    },
+    reminder: "<b>Relationships</b>: Aiding a faction moves you toward Allied; battling them makes you Hostile (costs an extra boot to move in). Watch your exhausted & damaged items — they limit what you can do."
+  }
+};
+
+const EYRIE_LEADERS = {
+  builder:     { name:"Builder",     viziers:["recruit","move"],  ability:"When you craft, ignore <b>Disdain for Trade</b> — score the item's full VP value." },
+  charismatic: { name:"Charismatic", viziers:["recruit","battle"],ability:"When you take a Recruit action, place <b>two</b> warriors instead of one." },
+  commander:   { name:"Commander",   viziers:["move","battle"],   ability:"In battles you start as attacker, deal <b>one extra hit</b>." },
+  despot:      { name:"Despot",      viziers:["move","build"],    ability:"When you remove at least one enemy building or token in battle, score <b>1 extra VP</b>." }
+};
+const DECREE_COLS = ["recruit","move","battle","build"];
+const DECREE_COL_LABEL = { recruit:"Recruit", move:"Move", battle:"Battle", build:"Build" };
+const DECREE_ACTION_VERB = {
+  recruit:"Recruit a warrior", move:"Move warriors", battle:"Battle", build:"Build a roost"
+};
+
+/* ===================== STATE ===================== */
+const STORE_KEY = "root-turn-guide-v2";
+let state = null;
+let setupCfg = { count: 4, players: [] };
+let decreeSel = "recruit"; // selected column for adding cards
+
+function cssColor(v){ return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); }
+
+/* ===================== SETUP UI ===================== */
+function initSetup(){
+  // default player rows
+  setupCfg.players = [
+    { name:"", faction:"marquise" },
+    { name:"", faction:"eyrie" },
+    { name:"", faction:"woodland" },
+    { name:"", faction:"vagabond" }
+  ];
+  setCount(4);
+  document.querySelectorAll("#countSeg button").forEach(b=>{
+    b.onclick = ()=> setCount(parseInt(b.dataset.n));
+  });
+  document.getElementById("startBtn").onclick = startGame;
+
+  // resume?
+  const saved = load();
+  if (saved) {
+    const rb = document.getElementById("resumeBtn");
+    rb.classList.remove("hidden");
+    rb.onclick = ()=>{ state = saved; showGame(); render(); };
+  }
+}
+
+function setCount(n){
+  setupCfg.count = n;
+  document.querySelectorAll("#countSeg button").forEach(b=>{
+    b.classList.toggle("on", parseInt(b.dataset.n)===n);
+  });
+  renderPlayerRows();
+}
+
+function renderPlayerRows(){
+  const host = document.getElementById("playerRows");
+  host.innerHTML = "";
+  for (let i=0;i<setupCfg.count;i++){
+    const p = setupCfg.players[i];
+    const row = document.createElement("div");
+    row.className = "prow";
+    const opts = Object.keys(FACTIONS).map(k=>{
+      const sel = p.faction===k ? "selected":"";
+      return `<option value="${k}" ${sel}>${FACTIONS[k].icon} ${FACTIONS[k].short}</option>`;
+    }).join("");
+    row.innerHTML = `
+      <div class="pnum">${i+1}</div>
+      <input class="pname" placeholder="Player ${i+1}" value="${p.name.replace(/"/g,'&quot;')}">
+      <select class="fsel">${opts}</select>
+      <div class="ord">
+        <button data-up="${i}" ${i===0?'disabled style="opacity:.3"':''}>▲</button>
+        <button data-down="${i}" ${i===setupCfg.count-1?'disabled style="opacity:.3"':''}>▼</button>
+      </div>`;
+    row.querySelector(".pname").oninput = e=>{ p.name = e.target.value; };
+    row.querySelector(".fsel").onchange = e=>{ p.faction = e.target.value; validateSetup(); };
+    const up = row.querySelector("[data-up]"); const dn = row.querySelector("[data-down]");
+    if (up) up.onclick = ()=> moveRow(i,-1);
+    if (dn) dn.onclick = ()=> moveRow(i,1);
+    host.appendChild(row);
+  }
+  validateSetup();
+}
+
+function moveRow(i, dir){
+  const j = i+dir;
+  if (j<0 || j>=setupCfg.count) return;
+  // read current names from inputs first
+  syncNames();
+  const arr = setupCfg.players;
+  [arr[i], arr[j]] = [arr[j], arr[i]];
+  renderPlayerRows();
+}
+function syncNames(){
+  const rows = document.querySelectorAll("#playerRows .prow");
+  rows.forEach((r,idx)=>{ setupCfg.players[idx].name = r.querySelector(".pname").value; });
+}
+
+function validateSetup(){
+  const active = setupCfg.players.slice(0,setupCfg.count);
+  const facs = active.map(p=>p.faction);
+  const dup = new Set(facs).size !== facs.length;
+  document.getElementById("dupWarn").classList.toggle("hidden", !dup);
+  document.getElementById("startBtn").disabled = dup;
+}
+
+function startGame(){
+  syncNames();
+  const players = setupCfg.players.slice(0,setupCfg.count).map((p,i)=>{
+    const base = {
+      id: "p"+i+"_"+p.faction,
+      name: p.name.trim() || ("Player "+(i+1)),
+      faction: p.faction,
+      vp: 0
+    };
+    if (p.faction==="eyrie"){
+      base.eyrie = { leader:null, decree:[], addedThisTurn:0, birdAddedThisTurn:0, usedLeaders:[], resolved:{} };
+    }
+    return base;
+  });
+  state = {
+    players,
+    turnIndex: 0,
+    round: 1,
+    phase: "birdsong",
+    checks: {}
+  };
+  save();
+  showGame();
+  render();
+}
+
+function showGame(){
+  document.getElementById("setup").classList.add("hidden");
+  document.getElementById("game").classList.remove("hidden");
+  bindGameControls();
+}
+
+/* ===================== GAME CONTROLS ===================== */
+let controlsBound = false;
+function bindGameControls(){
+  if (controlsBound) return;
+  controlsBound = true;
+  document.querySelectorAll("#phaseTabs button").forEach(b=>{
+    b.onclick = ()=>{ state.phase = b.dataset.p; save(); render(); };
+  });
+  document.getElementById("prevPhase").onclick = prevPhase;
+  document.getElementById("nextBtn").onclick = onNext;
+  document.getElementById("menuBtn").onclick = openMenu;
+}
+
+function curPlayer(){ return state.players[state.turnIndex]; }
+function phaseOrder(){ return ["birdsong","daylight","evening"]; }
+
+function prevPhase(){
+  const order = phaseOrder();
+  const i = order.indexOf(state.phase);
+  if (i>0){ state.phase = order[i-1]; save(); render(); }
+}
+
+function onNext(){
+  const order = phaseOrder();
+  const i = order.indexOf(state.phase);
+  if (i < order.length-1){
+    state.phase = order[i+1];
+    save(); render();
+  } else {
+    endTurn();
+  }
+}
+
+function endTurn(){
+  // reset checks for whoever's turn is ending
+  state.checks = {};
+  // reset eyrie per-turn add counters for current player
+  const cp = curPlayer();
+  if (cp.eyrie){ cp.eyrie.addedThisTurn = 0; cp.eyrie.birdAddedThisTurn = 0; cp.eyrie.resolved = {}; }
+  // advance
+  state.turnIndex++;
+  if (state.turnIndex >= state.players.length){
+    state.turnIndex = 0;
+    state.round++;
+  }
+  state.phase = "birdsong";
+  save(); render();
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+/* ===================== RENDER ===================== */
+function render(){
+  const p = curPlayer();
+  const f = FACTIONS[p.faction];
+  const fc = cssColor(f.cssVar);
+  document.documentElement.style.setProperty("--fc", fc);
+
+  document.getElementById("roundPill").textContent = "Round " + state.round;
+  document.getElementById("nowBadge").textContent = f.icon;
+  document.getElementById("nowName").textContent = p.name;
+  document.getElementById("nowSub").textContent = f.name + " · your turn";
+
+  renderScoreboard();
+
+  document.querySelectorAll("#phaseTabs button").forEach(b=>{
+    b.classList.toggle("on", b.dataset.p===state.phase);
+  });
+
+  // next button label
+  const order = phaseOrder();
+  const isLast = order.indexOf(state.phase) === order.length-1;
+  document.getElementById("nextBtn").textContent = isLast ? "End turn ›" : "Next phase ›";
+
+  renderPhaseBody();
+}
+
+function renderScoreboard(){
+  const host = document.getElementById("scoreboard");
+  host.innerHTML = "";
+  state.players.forEach((p,idx)=>{
+    const f = FACTIONS[p.faction];
+    const el = document.createElement("div");
+    el.className = "sb" + (idx===state.turnIndex ? " active":"");
+    el.style.setProperty("--fc", cssColor(f.cssVar));
+    el.innerHTML = `
+      <div class="fname"><span class="fdot"></span>${p.name}</div>
+      <div class="vprow">
+        <span class="vp">${p.vp}</span>
+        <span class="vpbtns"><button data-dec="${idx}">−</button><button data-inc="${idx}">+</button></span>
+      </div>`;
+    el.querySelector("[data-inc]").onclick = (e)=>{ e.stopPropagation(); p.vp++; save(); renderScoreboard(); };
+    el.querySelector("[data-dec]").onclick = (e)=>{ e.stopPropagation(); p.vp=Math.max(0,p.vp-1); save(); renderScoreboard(); };
+    host.appendChild(el);
+  });
+}
+
+function renderPhaseBody(){
+  const p = curPlayer();
+  const f = FACTIONS[p.faction];
+  const phase = f.phases[state.phase];
+  const host = document.getElementById("phaseBody");
+  host.innerHTML = "";
+
+  if (phase.note){
+    const note = document.createElement("div");
+    note.className = "phase-note";
+    note.textContent = phase.note;
+    host.appendChild(note);
+  }
+
+  // Eyrie decree widget
+  if (p.eyrie && (state.phase==="birdsong" || state.phase==="daylight")){
+    host.appendChild(renderDecree(p));
+  }
+
+  // steps
+  const checks = getChecks();
+  phase.steps.forEach((s, i)=>{
+    const done = checks.includes(i);
+    const el = document.createElement("div");
+    el.className = "step" + (done?" done":"");
+    const warnCls = s.warn ? "warn" : "";
+    const noteHtml = s.warn ? `<div class="n warn">⚠ ${s.warn}</div>` : (s.n ? `<div class="n">${s.n}</div>` : "");
+    el.innerHTML = `
+      <div class="chk">${done?"✓":""}</div>
+      <div class="body">
+        <div class="t"><span class="actname">${s.t}</span></div>
+        ${noteHtml}
+      </div>`;
+    el.onclick = ()=> toggleCheck(i);
+    host.appendChild(el);
+  });
+
+  if (f.reminder){
+    const r = document.createElement("div");
+    r.className = "reminder";
+    r.innerHTML = f.reminder;
+    host.appendChild(r);
+  }
+}
+
+function getChecks(){
+  const key = state.phase;
+  if (!state.checks[key]) state.checks[key] = [];
+  return state.checks[key];
+}
+function toggleCheck(i){
+  const arr = getChecks();
+  const idx = arr.indexOf(i);
+  if (idx>=0) arr.splice(idx,1); else arr.push(i);
+  save(); renderPhaseBody();
+}
+
+/* ===================== EYRIE DECREE ===================== */
+function renderDecree(p){
+  const E = p.eyrie;
+  const wrap = document.createElement("div");
+  wrap.className = "decree";
+
+  // Leader selection (must pick before decree is meaningful)
+  wrap.innerHTML = `<h3>👑 The Decree</h3>`;
+
+  const lb = document.createElement("div");
+  lb.className = "leaderbar";
+  Object.keys(EYRIE_LEADERS).forEach(k=>{
+    const used = E.usedLeaders.includes(k) && E.leader!==k;
+    const b = document.createElement("button");
+    b.textContent = EYRIE_LEADERS[k].name;
+    b.className = (E.leader===k?"on":"");
+    if (used){ b.style.opacity="0.35"; b.style.textDecoration="line-through"; }
+    b.onclick = ()=> chooseLeader(p, k);
+    lb.appendChild(b);
+  });
+  wrap.appendChild(lb);
+
+  if (E.leader){
+    const ab = document.createElement("div");
+    ab.className = "leader-ability";
+    ab.innerHTML = `<b>${EYRIE_LEADERS[E.leader].name}.</b> ${EYRIE_LEADERS[E.leader].ability}`;
+    wrap.appendChild(ab);
+  } else {
+    const hint = document.createElement("div");
+    hint.className = "leader-ability";
+    hint.innerHTML = "Pick your leader to seed the Loyal Viziers (★) into the Decree.";
+    wrap.appendChild(hint);
+  }
+
+  // columns
+  const cols = document.createElement("div");
+  cols.className = "cols";
+  DECREE_COLS.forEach(col=>{
+    const c = document.createElement("div");
+    c.className = "col" + (decreeSel===col && state.phase==="birdsong" ? " sel":"");
+    const cards = E.decree.filter(d=>d.col===col);
+    const chips = cards.map((d,ci)=>{
+      const rm = (state.phase==="birdsong" && !d.vizier) ? " rm":"";
+      return `<span class="cchip suit-${d.suit}${d.vizier?" viz":""}${rm}" data-col="${col}" data-ci="${ci}">${SUIT_ABBR[d.suit]}</span>`;
+    }).join("");
+    c.innerHTML = `<h4>${DECREE_COL_LABEL[col]}</h4><div class="cards">${chips}</div>`;
+    if (state.phase==="birdsong"){
+      c.onclick = ()=>{ decreeSel = col; renderPhaseBody(); };
+    }
+    cols.appendChild(c);
+  });
+  wrap.appendChild(cols);
+
+  // wire chip removal (birdsong)
+  wrap.querySelectorAll(".cchip.rm").forEach(chip=>{
+    chip.onclick = (e)=>{
+      e.stopPropagation();
+      removeDecreeCard(p, chip.dataset.col, parseInt(chip.dataset.ci));
+    };
+  });
+
+  if (state.phase==="birdsong"){
+    wrap.appendChild(renderDecreeAdd(p));
+  } else {
+    // daylight: resolution checklist + turmoil
+    wrap.appendChild(renderDecreeResolve(p));
+  }
+
+  return wrap;
+}
+
+function renderDecreeAdd(p){
+  const E = p.eyrie;
+  const box = document.createElement("div");
+  box.className = "addrow";
+  const birdBlocked = E.birdAddedThisTurn>=1;
+  const addLimit = E.addedThisTurn>=2;
+  box.innerHTML = `<div class="mini">Adding to <b>${DECREE_COL_LABEL[decreeSel]}</b> · ${E.addedThisTurn}/2 added this turn${addLimit?" (max)":""}</div>`;
+  const btns = document.createElement("div");
+  btns.className = "suitbtns";
+  ["fox","rabbit","mouse","bird"].forEach(suit=>{
+    const b = document.createElement("button");
+    b.className = "suit-"+suit + (suit==="rabbit"?" rabbit":"");
+    b.style.background = cssColor("--"+suit);
+    b.textContent = SUITS[suit];
+    const disabled = addLimit || (suit==="bird" && birdBlocked) || !E.leader;
+    b.disabled = disabled;
+    b.onclick = ()=> addDecreeCard(p, decreeSel, suit);
+    btns.appendChild(b);
+  });
+  box.appendChild(btns);
+  return box;
+}
+
+function renderDecreeResolve(p){
+  const E = p.eyrie;
+  const box = document.createElement("div");
+  const list = document.createElement("div");
+  // build ordered resolution list
+  let anyCards = false;
+  DECREE_COLS.forEach(col=>{
+    const cards = E.decree.filter(d=>d.col===col);
+    cards.forEach((d, ci)=>{
+      anyCards = true;
+      const key = col+"_"+ci;
+      const done = E.resolved[key];
+      const step = document.createElement("div");
+      step.className = "step" + (done?" done":"");
+      const suitTxt = d.suit==="bird" ? "any clearing" : `a <b>${SUITS[d.suit]}</b> clearing`;
+      step.innerHTML = `
+        <div class="chk">${done?"✓":""}</div>
+        <div class="body">
+          <div class="t"><span class="cchip suit-${d.suit}${d.vizier?" viz":""}" style="display:inline-flex;vertical-align:middle;margin-right:6px;">${SUIT_ABBR[d.suit]}</span>${DECREE_ACTION_VERB[col]} in ${suitTxt}</div>
+        </div>`;
+      step.onclick = ()=>{ E.resolved[key] = !E.resolved[key]; save(); renderPhaseBody(); };
+      list.appendChild(step);
+    });
+  });
+  if (!anyCards){
+    const empty = document.createElement("div");
+    empty.className = "phase-note";
+    empty.textContent = "Your Decree is empty — add cards during Birdsong.";
+    list.appendChild(empty);
+  }
+  box.appendChild(list);
+
+  const actions = document.createElement("div");
+  actions.className = "decree-actions";
+  const birds = E.decree.filter(d=>d.suit==="bird").length;
+  actions.innerHTML = `
+    <button class="btn-turmoil">⚠ Turmoil (−${birds} VP)</button>`;
+  actions.querySelector(".btn-turmoil").onclick = ()=> openTurmoil(p);
+  box.appendChild(actions);
+  return box;
+}
+
+function chooseLeader(p, key){
+  const E = p.eyrie;
+  if (E.usedLeaders.includes(key) && E.leader!==key) return; // deposed already
+  // If switching leader manually at game start (no viziers yet), seed viziers.
+  E.leader = key;
+  // remove existing viziers, re-seed for this leader
+  E.decree = E.decree.filter(d=>!d.vizier);
+  EYRIE_LEADERS[key].viziers.forEach(col=>{
+    E.decree.push({ col, suit:"bird", vizier:true });
+  });
+  save(); renderPhaseBody();
+}
+
+function addDecreeCard(p, col, suit){
+  const E = p.eyrie;
+  if (!E.leader) return;
+  if (E.addedThisTurn>=2) return;
+  if (suit==="bird" && E.birdAddedThisTurn>=1) return;
+  E.decree.push({ col, suit, vizier:false });
+  E.addedThisTurn++;
+  if (suit==="bird") E.birdAddedThisTurn++;
+  save(); renderPhaseBody();
+}
+
+function removeDecreeCard(p, col, ci){
+  const E = p.eyrie;
+  const cards = E.decree.filter(d=>d.col===col);
+  const card = cards[ci];
+  if (!card || card.vizier) return;
+  const globalIdx = E.decree.indexOf(card);
+  E.decree.splice(globalIdx,1);
+  if (E.addedThisTurn>0) E.addedThisTurn--;
+  if (card.suit==="bird" && E.birdAddedThisTurn>0) E.birdAddedThisTurn--;
+  save(); renderPhaseBody();
+}
+
+/* ===================== TURMOIL ===================== */
+function openTurmoil(p){
+  const E = p.eyrie;
+  const birds = E.decree.filter(d=>d.suit==="bird").length;
+  const avail = Object.keys(EYRIE_LEADERS).filter(k=> !E.usedLeaders.includes(k) && k!==E.leader);
+  const resetNeeded = avail.length===0;
+  const pickList = (resetNeeded ? Object.keys(EYRIE_LEADERS).filter(k=>k!==E.leader) : avail);
+
+  modal(`
+    <h3>⚠ Turmoil</h3>
+    <p>You couldn't resolve the Decree. Walk the steps:</p>
+    <ol>
+      <li><b>Humiliate</b> — lose <b>${birds} VP</b> (1 per bird card, viziers included).</li>
+      <li><b>Purge</b> — discard all Decree cards except your Loyal Viziers.</li>
+      <li><b>Depose</b> — retire ${EYRIE_LEADERS[E.leader?.length?E.leader:'']?.name || (E.leader?EYRIE_LEADERS[E.leader].name:'your leader')}, choose a new leader below.${resetNeeded?" <i>(All leaders were used — they reset face-up.)</i>":""}</li>
+      <li><b>Rest</b> — end Daylight, jump to Evening.</li>
+    </ol>
+    <div class="mini" style="font-size:12px;color:var(--muted);margin-bottom:6px;">New leader:</div>
+    <div class="leaderpick" id="turmoilLeaders">
+      ${pickList.map(k=>`<button data-k="${k}">${EYRIE_LEADERS[k].name}</button>`).join("")}
+    </div>
+    <div class="row">
+      <button class="btn-cancel" id="tCancel">Cancel</button>
+    </div>
+  `);
+
+  document.querySelectorAll("#turmoilLeaders button").forEach(b=>{
+    b.onclick = ()=> applyTurmoil(p, b.dataset.k, resetNeeded);
+  });
+  document.getElementById("tCancel").onclick = closeModal;
+}
+
+function applyTurmoil(p, newLeader, resetNeeded){
+  const E = p.eyrie;
+  const birds = E.decree.filter(d=>d.suit==="bird").length;
+  // 1 Humiliate
+  p.vp = Math.max(0, p.vp - birds);
+  // 2 Purge (remove non-viziers)
+  E.decree = E.decree.filter(d=>d.vizier);
+  // 3 Depose
+  if (resetNeeded){
+    E.usedLeaders = [];
+  }
+  if (E.leader) E.usedLeaders.push(E.leader);
+  E.leader = newLeader;
+  // re-seed viziers for the new leader
+  E.decree = [];
+  EYRIE_LEADERS[newLeader].viziers.forEach(col=> E.decree.push({col,suit:"bird",vizier:true}));
+  E.resolved = {};
+  // 4 Rest -> evening
+  state.phase = "evening";
+  closeModal();
+  save(); render();
+}
+
+/* ===================== MENU ===================== */
+function openMenu(){
+  modal(`
+    <h3>Menu</h3>
+    <p>Round ${state.round} · ${state.players.length} players</p>
+    <div class="row" style="margin-bottom:8px;">
+      <button class="btn-primary2" id="mResume">Keep playing</button>
+    </div>
+    <div class="row">
+      <button class="btn-confirm" id="mNew">New game</button>
+    </div>
+  `);
+  document.getElementById("mResume").onclick = closeModal;
+  document.getElementById("mNew").onclick = ()=>{
+    if (confirm("Start a new game? Current game will be cleared.")){
+      localStorage.removeItem(STORE_KEY);
+      location.reload();
+    }
+  };
+}
+
+/* ===================== MODAL ===================== */
+function modal(html){
+  const root = document.getElementById("modalRoot");
+  root.innerHTML = `<div class="modal-bg"><div class="modal">${html}</div></div>`;
+  root.querySelector(".modal-bg").onclick = (e)=>{ if(e.target.classList.contains("modal-bg")) closeModal(); };
+}
+function closeModal(){ document.getElementById("modalRoot").innerHTML = ""; }
+
+/* ===================== PERSISTENCE ===================== */
+function save(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){} }
+function load(){
+  try{
+    const raw = localStorage.getItem(STORE_KEY);
+    if (!raw) return null;
+    const s = JSON.parse(raw);
+    if (!s || !s.players || !s.players.length) return null;
+    return s;
+  }catch(e){ return null; }
+}
+
+/* ===================== BOOT ===================== */
+initSetup();
+</script>
+</body>
+</html>
